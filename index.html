@@ -35,6 +35,20 @@
 }
 @media print{.sft-mobile-nav{display:none!important}}
 </style>
+<style id="phase11b">
+#homeBody .home-panel{border-radius:16px;box-shadow:none;border:1px solid var(--border);min-width:0}
+#homeBody .home-panel header h3{font-size:16px;font-weight:700;letter-spacing:-.025em}
+#homeBody .period-row h2{letter-spacing:-.035em;font-weight:700}
+#homeBody .flow-key{flex-wrap:wrap}
+#homeBody #flowDetails{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+#homeBody #flowDetails summary{cursor:pointer;font-size:12px;color:var(--primary-dark);font-weight:650}
+#homeBody .budget-meter{overflow:hidden;border-radius:6px}
+#homeBody .metric strong{overflow-wrap:anywhere}
+#homeBody .home-panel header button:focus-visible,#homeBody select:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media screen and (min-width:681px){#homeBody .home-panel{padding:clamp(16px,1.8vw,26px)}}
+@media screen and (max-width:680px){#homeBody .home-panel{padding:14px}#homeBody .home-panel header{gap:8px;flex-wrap:wrap}#homeBody .home-panel header h3{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){#homeBody .budget-meter>div{transition:width .25s ease}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to main content</a>
