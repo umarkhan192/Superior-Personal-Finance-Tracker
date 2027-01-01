@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9fafc">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; frame-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- AI SESSION -->
+<title>Assignment Maker · Superior</title>
+<style>/* FONT */
+/* THEME */</style>
+<style id="paperStyle">/* PAPER */</style>
+</head>
+<body>
+<header class="appbar">
+ <div class="brand">
+ <svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#5942cf"/><path d="M10 11h10m-10 6h6m-6 6h4m5-3 7-9 2 2-7 9-4 2z" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+ <div><span>SUPERIOR &nbsp; / &nbsp; STUDENT TOOLS</span><h1>Assignment Maker</h1></div>
+ </div>
+ <div class="actions">
+ <button id="load" title="Open a JSON draft">Open draft</button><input type="file" id="draft" accept=".json,application/json" hidden>
+ <button id="save">Save draft</button><button id="openExport" class="primary">Export <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg></button>
+ </div>
+</header>
+<div class="mobile-tabs"><button id="edit" aria-pressed="true">Edit</button><button id="view" aria-pressed="false">Preview</button></div>
+<main>
+<section id="controls" aria-label="Assignment editor">
+ <div class="start"><button id="new">+ New document</button><button id="example">Load example</button></div>
+ <nav class="tabs" aria-label="Editor panels"><button data-tab="cover" aria-pressed="true">Cover</button><button data-tab="write" aria-pressed="false">Write</button><button data-tab="format" aria-pressed="false">Design</button><button data-tab="assist" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 2Q8 10 16 10Q8 10 8 18Q8 10 0 10Q8 10 8 2M16 0Q16 4 20 4Q16 4 16 8Q16 4 12 4Q16 4 16 0"/></svg>AI</button></nav>
+ <section class="panel" id="assist" hidden aria-label="AI writing tools">
+  <header class="ai-lead">
+   <div><small id="service">Prompt &amp; paste</small><h2>Writing assistant</h2></div>
+   <svg width="75" height="61" viewBox="0 0 75 61" fill="none" aria-hidden="true"><g stroke="#d7ceff" stroke-width="1.2"><path d="M7 42c8-10 22 18 40-13S64 6 69 6M4 36c8-10 22 18 40-13S61 0 66 0M10 48c8-10 22 18 40-13S67 12 72 12M13 54c8-10 22 18 40-13S70 18 75 18"/></g><path d="M21 3Q21 16 34 16Q21 16 21 29Q21 16 8 16Q21 16 21 3" fill="#c1f6db"/></svg>
+  </header>
+  <label>Assignment topic<input id="aiTopic" maxlength="180" placeholder="What should your assignment cover?"></label>
+  <div class="pair">
+   <label>Task<select id="aiMode"><option value="draft">Full draft</option><option value="outline">Outline</option><option value="revise">Revise text</option><option value="critique">Review my work</option></select></label>
+   <label>Structure<select id="aiKind"><option value="essay">Essay</option><option value="lab">Lab report</option><option value="project">Project report</option><option value="case">Case study</option></select></label>
+  </div>
+  <div class="pair">
+   <label>Language<select id="aiLang"><option>English</option><option>Simple English</option><option>Roman Urdu</option></select></label>
+   <label id="wordTarget">Target words<select id="aiLength"><option>250</option><option selected>500</option><option>850</option><option>1200</option></select></label>
+  </div>
+  <label>Notes, sources or marking criteria<textarea id="aiNotes" rows="4" maxlength="6000" placeholder="Add requirements, facts, source details or observations. Omit sensitive information."></textarea></label>
+  <div id="aiPassageBox" hidden>
+   <label>Passage to send<textarea id="aiPassage" rows="6" maxlength="18000" placeholder="Only this passage will be revised or reviewed."></textarea></label>
+   <button type="button" id="copyPassage">Use selected text or current writing</button>
+  </div>
+  <p id="aiPrivacy" class="callout"></p>
+  <div class="ai-buttons"><button class="primary" type="button" id="generate">Generate draft</button><button type="button" id="abortAI" hidden>Stop</button><button type="button" id="copyAI">Copy prompt</button></div>
+  <label id="manualCopy" hidden>Copy this prompt<textarea id="promptText" readonly rows="3"></textarea></label>
+  <details class="guide" id="aiHelp"><summary>How to enable direct generation</summary>
+   <p>Save any draft first. From your installed Phase 5 folder, run this command in PowerShell and choose OpenAI API or an installed Ollama text model.</p>
+   <code>node .\sft-src\ai\start.mjs</code>
+   <p>Use the new tab the helper opens. Keep PowerShell running. Never put an API key in these fields.</p>
+  </details>
+  <div id="aiFeedback" role="status"></div>
+  <div class="response-box">
+   <label>Review or paste a response<textarea id="aiResult" rows="7" maxlength="85000" placeholder="Review the response here. Check calculations, sources and course rules before using it."></textarea></label>
+   <div class="row"><small id="responseCount">0 words</small><button type="button" id="cleanAI">Format response</button></div>
+   <button type="button" id="swapText" hidden>Replace selected passage</button>
+   <div class="pair"><button class="primary" type="button" id="useAI">Use as draft</button><button type="button" id="appendAI">Append text</button></div>
+   <small>Only text applied to your document is saved in a draft.</small>
+  </div>
+ </section>
+ <form id="editor" autocomplete="off">
+ <div id="cover" class="panel">
+  <div class="panel-title"><h2>Cover details</h2><small>Empty fields stay off your cover.</small></div>
+  <label>Assignment title<textarea id="title" rows="2" placeholder="Enter your topic" maxlength="180"></textarea></label>
+  <label>Institution<input id="school" value="Superior University" maxlength="110"></label>
+  <label>Department or programme <small>optional</small><input id="department" maxlength="100" placeholder="Department of Software Engineering"></label>
+  <div class="pair"><label>Course<input id="course" placeholder="Applied Physics" maxlength="85"></label>
+  <label>Assignment no.<input id="number" placeholder="01" maxlength="20"></label></div>
+  <p class="division">Submission details</p>
+  <div class="pair"><label>Student name<input id="author" placeholder="Full name" maxlength="80"></label>
+  <label>Roll number<input id="roll" placeholder="Student ID" maxlength="65"></label></div>
+  <div class="pair"><label>Class &amp; section<input id="group" placeholder="BSSE – B" maxlength="50"></label>
+  <label>Semester<input id="term" placeholder="1st" maxlength="30"></label></div>
+  <label>Submitted to<input id="teacher" placeholder="Instructor’s name" maxlength="90"></label>
+  <label>Submission date<input type="date" id="date"></label>
+  <label>Learning outcomes <small>optional</small><textarea id="clo" rows="2" maxlength="1000" placeholder="CLO 1 — Explain the core concept"></textarea></label>
+  <button type="button" id="fromCover">Draft with AI →</button>
+  <button type="button" id="next" class="primary">Write assignment →</button>
+ </div>
+ <div id="write" class="panel" hidden>
+  <div class="panel-title"><h2>Write your assignment</h2><small>Paste your notes or start with an outline.</small></div>
+  <div class="pair"><label>Start from an outline<select id="outline"><option>Essay</option><option>Lab report</option><option>Project report</option><option>Case study</option></select></label><button type="button" id="insertOutline">Insert outline</button></div>
+  <div><label for="content">Your writing</label>
+   <div class="toolbar" aria-label="Format selected text">
+    <button type="button" data-tool="h" aria-label="Heading">H1</button><button type="button" data-tool="sub" aria-label="Subheading">H2</button>
+    <button type="button" data-tool="b" aria-label="Bold"><b>B</b></button><button type="button" data-tool="i" aria-label="Italic"><i>I</i></button>
+    <button type="button" data-tool="list" aria-label="Bullet list">• List</button><button type="button" data-tool="table">Table</button><button id="addFigure" type="button">+ Image</button>
+    <button type="button" id="newVisual">Chart / Diagram</button><button type="button" data-tool="quote" aria-label="Quotation">“ ”</button>
+    <button type="button" data-tool="code">Code</button><button type="button" data-tool="break">Page break</button>
+   </div>
+   <textarea id="content" maxlength="85000" rows="14" placeholder="Paste your work here. Use # for a heading, ## for a subheading and a blank line between paragraphs."></textarea>
+   <div class="row"><output id="count"></output><button type="button" id="undoFormat" hidden>Undo</button><button type="button" id="tidy" title="Clean spacing and recognize common section headings">Auto-format</button></div>
+  </div>
+  <button type="button" id="undoAI" hidden>Undo last AI edit</button>
+  <div id="figList" hidden></div>
+  <details class="guide"><summary>How to format your work</summary>
+  <p>Use # for a heading, ## for a subheading, **bold**, *italics* and a hyphen for a bullet. Put --- on its own line to start a new page.</p>
+  <p>Paste an Excel or Sheets range and click Auto-format for a table. Keep the header row, use up to eight columns and avoid vertical bars inside cells.</p>
+  <p>Use + Image for up to 6 local JPG, PNG or WebP files, 5 MB each. Images are resized and saved as JPEG. You can edit the caption between the brackets, move the whole line or delete the line to omit the figure.</p></details>
+  <label>References <small>one per line</small><textarea id="refs" rows="4" maxlength="9000" placeholder="Enter the sources you actually used."></textarea></label>
+ </div>
+ <div id="format" class="panel" hidden>
+  <div class="panel-title"><h2>Document style</h2><small>Pick a look for your paper and website.</small></div>
+  <div class="style-deck" aria-label="Theme shortcuts">
+  <button type="button" data-style="academy"><span>Aa</span>University</button>
+  <button type="button" data-style="editorial"><span>Aa</span>Indigo</button>
+  <button type="button" data-style="classic"><span>Aa</span>Classic</button>
+  <button type="button" data-style="botanical"><span>Aa</span>Forest</button>
+  </div>
+  <label>Page design<select id="theme"><option value="academy">University · Navy</option><option value="editorial">Editorial · Indigo</option><option value="classic">Classic · Graphite</option><option value="botanical">Modern · Evergreen</option></select></label>
+  <div class="preset"><label>Formatting preset<select id="preset"><option value="academic">Academic · 1.5 spacing</option><option value="double">Double-spaced paper</option><option value="lab">Compact lab report</option></select></label><button id="applyPreset" type="button">Apply</button></div>
+  <label>Body font<select id="font"><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Arial">Arial</option></select></label>
+  <div class="pair"><label>Size<select id="size"><option>11</option><option selected>12</option><option>13</option><option>14</option></select></label><label>Line spacing<select id="spacing"><option>1.15</option><option selected>1.5</option><option>2</option></select></label></div>
+  <label class="toggle"><input id="coverOn" type="checkbox" checked> Separate cover page</label>
+  <label class="toggle"><input id="numbered" type="checkbox" checked> Number section headings</label>
+  <label class="toggle"><input id="justify" type="checkbox"> Justify paragraphs</label>
+  <label class="toggle"><input id="toc" type="checkbox"> Table of contents</label>
+  <label>Print margins<select id="margin"><option value="20">Standard · 20 mm</option><option value="25.4">Academic · 1 inch</option><option value="16">Compact · 16 mm</option></select></label>
+  <p class="division">Website settings</p>
+  <label>Website layout<select id="webLayout"><option value="feature">Feature article</option><option value="handbook">Handbook</option></select></label>
+  <label>Introduction <small>optional</small><textarea id="dek" rows="3" maxlength="350" placeholder="A short summary for your website"></textarea></label>
+  <label class="toggle"><input type="checkbox" id="byline"> Show student name on the website</label>
+  <p class="guide">The website omits the roll number, class, semester and instructor fields. It includes the institution, course and everything in your writing and images.</p>
+  <button type="button" id="seeWeb">Preview website →</button>
+ </div>
+ </form>
+ <p class="privacy" id="draftState" role="status">Your work stays in this tab. Save a draft before leaving.</p>
+</section>
+<section id="stage" aria-label="Assignment preview">
+ <div id="previewControls">
+  <div class="switcher">
+   <button id="paperTab" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h4"/></svg>A4 paper</button>
+   <button id="siteTab" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h1"/></svg>Website</button>
+  </div>
+  <div id="paperTools"><select aria-label="Go to page" id="jump"></select><select aria-label="Paper zoom" id="zoom"><option value="fit">Fit width</option><option value="page" selected>Fit page</option><option value="1">100%</option><option value="1.25">125%</option></select></div>
+  <div id="webTools" hidden><button id="phoneSize" aria-pressed="false">Phone width</button></div>
+ </div>
+ <div class="preview-bar"><strong id="mode">Live preview</strong><span id="stats"></span></div>
+ <div id="paperViewport"><div id="canvas"></div></div>
+ <div id="webViewport" hidden><iframe sandbox="allow-same-origin" title="Website preview" id="siteFrame"></iframe></div>
+</section>
+</main>
+<input type="file" id="mediaFile" accept="image/jpeg,image/png,image/webp" hidden>
+<dialog id="visual" aria-labelledby="visTitle">
+ <header class="row"><h2 id="visTitle">Create a visual</h2><button id="closeVis" aria-label="Close visual editor">×</button></header>
+ <div class="pair">
+  <label>Type<select id="chartType"><option value="bar">Bar chart</option><option value="line">Line chart</option><option value="flow">Process diagram</option></select></label>
+  <label>Units (optional)<input id="chartUnit" maxlength="14" placeholder="e.g. PKR"></label>
+ </div>
+ <label>Figure caption<input id="chartName" maxlength="100" placeholder="What does this show?"></label>
+ <label id="visData">Data<textarea id="chartData" rows="5" maxlength="2400"></textarea></label>
+ <small id="visGuide"></small>
+ <div class="row"><button id="importChart">Use a table from Write</button><button id="visExample">Load example</button></div>
+ <div class="vizwrap"><canvas width="1360" height="760" id="visCanvas" aria-label="Visual preview"></canvas><p role="status" id="visStatus"></p></div>
+ <button class="primary" id="insertVis">Insert figure</button>
+</dialog>
+<dialog id="exports" aria-labelledby="exportTitle">
+ <div class="row"><h2 id="exportTitle">Export assignment</h2><button id="close" aria-label="Close">×</button></div>
+ <p id="checks"></p><p id="pageWarning" hidden></p>
+ <button id="word">Word document <span>.docx ↓</span></button>
+ <button id="pdf">Print or save PDF <span>A4 ↗</span></button>
+ <button id="web">Standalone website <span>.html ↓</span></button>
+ <p id="exportStatus" role="status">Check your personal details before sharing.</p>
+</dialog>
+<script>/* APP */</script>
+</body>
+</html>

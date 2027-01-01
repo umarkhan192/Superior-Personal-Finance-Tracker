@@ -1,0 +1,474 @@
+/* V7.0 PREMIUM FOOTER & PROJECT CREDITS
+   Isolated to the About page and application footer. */
+
+.sft-project {
+    --sft-ink: var(--text);
+    --sft-muted: var(--muted);
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 23px;
+    background: var(--surface);
+    color: var(--sft-ink);
+    box-shadow: var(--shadow-raised);
+}
+
+.sft-project-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 24px 18px;
+    padding: clamp(23px, 4vw, 45px);
+    background:
+        radial-gradient(ellipse at 100% 5%, #5d36b8 0%, transparent 58%),
+        linear-gradient(120deg, #171c35 0%, #26204c 58%, #36216e 100%);
+    color: #fff;
+}
+
+.sft-project-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 280px;
+    height: 280px;
+    right: -150px;
+    bottom: -185px;
+    border: 28px solid #ffffff0d;
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px #ffffff07, 0 0 0 56px #ffffff04;
+    pointer-events: none;
+}
+
+.sft-project-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.sft-brand-mark,
+.sft-app-footer-mark {
+    display: grid;
+    place-content: center;
+    grid-auto-flow: column;
+    flex: 0 0 auto;
+    width: 49px;
+    height: 49px;
+    border: 1px solid #ffffff35;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #9a7bff, #6741dc);
+    color: #fff;
+    font-size: 27px;
+    font-weight: 850;
+    line-height: 1;
+    box-shadow: 0 8px 20px #08032130;
+}
+
+.sft-brand-mark span,
+.sft-app-footer-mark span {
+    color: #d8ccff;
+}
+
+.sft-project-wordmark {
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 850;
+    letter-spacing: .08em;
+}
+
+.sft-project-brand-caption {
+    margin-top: 3px;
+    color: #ded5fd;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .11em;
+}
+
+.sft-project-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    align-self: center;
+    min-height: 31px;
+    padding: 5px 11px;
+    border-radius: 9px;
+    border: 1px solid #ffffff36;
+    background: #ffffff12;
+    color: #f1eaff;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.sft-project-version > span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #d3c1ff;
+}
+
+.sft-project-intro {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.sft-project-intro h3 {
+    color: #fff;
+    font-size: clamp(27px, 3.4vw, 43px);
+    font-weight: 820;
+    line-height: 1.14;
+    letter-spacing: -.045em;
+    overflow-wrap: anywhere;
+}
+
+.sft-project-intro p {
+    margin-top: 11px;
+    color: #dfd8f8;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.sft-project-body {
+    display: grid;
+    gap: 26px;
+    padding: clamp(17px, 3.2vw, 34px);
+}
+
+.sft-project-heading {
+    margin: 0 0 13px;
+    font-size: 17px;
+    font-weight: 760;
+    letter-spacing: -.025em;
+    color: var(--sft-ink);
+}
+
+.sft-team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sft-team-card {
+    --member-bg: #eee9ff;
+    --member-color: #6741dc;
+    --member-edge: #8b6af5;
+    display: flex;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-inline-start: 3px solid var(--member-edge);
+    background: var(--surface-soft);
+    border-radius: 13px;
+}
+
+.sft-team-planning {
+    --member-bg: #e4f6f2;
+    --member-color: #087568;
+    --member-edge: #27a695;
+}
+
+.sft-team-idea {
+    --member-bg: #fff1d7;
+    --member-color: #945400;
+    --member-edge: #dc992d;
+}
+
+.sft-team-testing {
+    --member-bg: #e7efff;
+    --member-color: #285bb2;
+    --member-edge: #5b8ce4;
+}
+
+body.dark-mode .sft-team-lead {
+    --member-bg: #362b55;
+    --member-color: #c8b6ff;
+    --member-edge: #b39aff;
+}
+
+body.dark-mode .sft-team-planning {
+    --member-bg: #1e3d3a;
+    --member-color: #95eed9;
+    --member-edge: #74d7c0;
+}
+
+body.dark-mode .sft-team-idea {
+    --member-bg: #483822;
+    --member-color: #ffd18a;
+    --member-edge: #e7b468;
+}
+
+body.dark-mode .sft-team-testing {
+    --member-bg: #273954;
+    --member-color: #b8d5ff;
+    --member-edge: #8bb9ff;
+}
+
+.sft-team-initials {
+    display: grid;
+    place-items: center;
+    flex: 0 0 43px;
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    background: var(--member-bg);
+    color: var(--member-color);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sft-team-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sft-team-info h4 {
+    color: var(--sft-ink);
+    font-size: 16px;
+    font-weight: 760;
+    line-height: 1.25;
+}
+
+.sft-team-reg {
+    color: var(--sft-muted);
+    font-size: 11px;
+    margin-top: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sft-team-role {
+    margin-top: 10px;
+    color: var(--member-color);
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 760;
+}
+
+.sft-team-desc {
+    color: var(--sft-muted);
+    margin-top: 5px;
+    line-height: 1.55;
+    font-size: 12px;
+}
+
+.sft-project-stack {
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.sft-stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.sft-stack-list li {
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--sft-ink);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.page-footer.sft-app-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 15px 20px;
+    margin-top: 25px;
+    padding: 15px 0 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.sft-app-footer-brand {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 11px;
+    flex: 1 1 auto;
+}
+
+.sft-app-footer-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 18px;
+    box-shadow: none;
+}
+
+.sft-app-footer-copy {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sft-app-footer-copy > strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 750;
+}
+
+.sft-app-footer-version {
+    color: var(--primary-dark);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.sft-app-footer-copy p {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.sft-about-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background .18s, border-color .18s;
+}
+
+.sft-about-link > span {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.sft-about-link:hover,
+.sft-about-link.active {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+}
+
+@media (max-width: 760px) {
+    .sft-team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .sft-project {
+        border-radius: 17px;
+    }
+
+    .sft-project-hero {
+        gap: 20px 8px;
+        padding: 22px 16px;
+    }
+
+    .sft-project-brand {
+        gap: 8px;
+    }
+
+    .sft-brand-mark {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        font-size: 22px;
+    }
+
+    .sft-project-wordmark {
+        font-size: 15px;
+    }
+
+    .sft-project-brand-caption {
+        font-size: 8px;
+        letter-spacing: .06em;
+    }
+
+    .sft-project-version {
+        gap: 4px;
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+
+    .sft-project-intro h3 {
+        font-size: clamp(24px, 7vw, 31px);
+    }
+
+    .sft-project-intro p {
+        font-size: 12px;
+    }
+
+    .sft-project-body {
+        padding: 14px;
+        gap: 20px;
+    }
+
+    .sft-team-card {
+        padding: 13px 10px;
+        gap: 10px;
+    }
+
+    .sft-team-initials {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+        border-radius: 9px;
+        font-size: 12px;
+    }
+
+    .sft-team-info h4 {
+        font-size: 15px;
+    }
+
+    .page-footer.sft-app-footer {
+        justify-content: center;
+        text-align: left;
+        gap: 12px;
+        padding: 15px 0 6px;
+    }
+
+    .sft-app-footer-brand {
+        flex-basis: 100%;
+        justify-content: center;
+    }
+
+    .sft-about-link {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sft-about-link {
+        transition: none;
+    }
+}
+
+@media print {
+    .sft-app-footer {
+        display: none !important;
+    }
+
+    .sft-project {
+        box-shadow: none;
+    }
+
+    .sft-team-card {
+        break-inside: avoid;
+    }
+}

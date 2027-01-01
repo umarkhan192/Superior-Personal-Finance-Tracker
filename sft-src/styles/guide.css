@@ -1,0 +1,32 @@
+#dashboard .metric.balance{background:radial-gradient(ellipse at 100% 120%,#7660ff 0%,transparent 68%),linear-gradient(115deg,#211953,#4835c3);box-shadow:0 8px 20px #3923b81c}
+#dashboard .metric.balance .filigree{opacity:.65}
+.finance-guide{margin-top:var(--gap);border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(110deg,var(--primary-soft),var(--surface) 54%);padding:19px var(--pad);color:var(--text);box-shadow:var(--shadow)}
+.finance-guide [hidden]{display:none!important}
+.guide-band,.guide-head,.guide-field,.guide-topics,#guideMeter>div:first-child{display:flex;align-items:center;gap:10px}
+.guide-band{gap:clamp(16px,2.6vw,44px)}
+.guide-copy{flex:1;min-width:0}
+.guide-head{font-size:15px;font-weight:750;gap:7px;letter-spacing:-.025em}
+.guide-head svg{color:var(--primary)}
+#guideLabel{font-size:11px;font-weight:550;letter-spacing:0;color:var(--muted);border-left:1px solid var(--border);padding-left:10px;margin-left:4px}
+#guideReply{margin:6px 0 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#guideMeter{width:clamp(150px,16vw,230px);font-size:12px;font-weight:600}
+#guideMeter>div:first-child{justify-content:space-between;flex-wrap:wrap}
+#guidePct{color:var(--primary-dark)}
+.guide-track{margin-top:9px;background:var(--stroke);height:8px;border-radius:9px;overflow:hidden}
+#guideBar{height:100%;display:block;background:linear-gradient(90deg,#594ce0,#9b89ff);border-radius:9px}
+#guideMeter.excess #guideBar{background:var(--danger)}
+#guideMeter.excess #guidePct{color:var(--danger)}
+.finance-guide button{cursor:pointer;border-radius:11px;font-family:inherit;font-weight:650;font-size:13px;padding:10px 14px;min-height:40px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+#guideToggle,.guide-field button{background:var(--accent);color:white;border:none;white-space:nowrap}
+#guideToggle:disabled{opacity:.55;cursor:default}
+#guideTools{margin-top:16px;border-top:1px solid var(--border);padding-top:15px}
+.guide-topics{flex-wrap:wrap;gap:7px}
+.guide-topics button{font-size:12px;padding:6px 11px;min-height:36px;border-radius:20px}
+.guide-topics button[aria-pressed=true],.guide-topics button:hover{border-color:var(--primary);color:var(--primary-dark);background:var(--primary-soft)}
+.guide-field{margin:12px 0 7px;gap:6px;border:1px solid var(--border);border-radius:15px;background:var(--surface);padding:5px}
+#guideInput{background:transparent;color:inherit;padding:8px 10px;border:0;box-shadow:none;margin:0;flex:1;min-width:0;font:inherit}
+.guide-field:focus-within{border-color:var(--primary)}
+#guideTools small{font-size:11px;color:var(--muted)}
+@media(prefers-reduced-motion:no-preference){#guideBar{transition:width .35s ease}.finance-guide button{transition:transform .2s}.finance-guide button:active{transform:scale(.97)}}
+@media(max-width:920px){.guide-band{flex-wrap:wrap;gap:14px}.guide-copy{flex-basis:100%}#guideMeter{flex:1}#guideToggle{margin-left:auto}.finance-guide{padding:16px;margin-top:14px}.guide-field input#guideInput{font-size:16px}.guide-topics button{min-height:40px}.guide-head{flex-wrap:wrap}}
+@media(max-width:380px){#guideMeter{width:auto;min-width:0}#guideMeter>div:first-child{gap:4px}#guideToggle{font-size:12px;padding:9px}.guide-field input#guideInput{font-size:14px}}

@@ -1,0 +1,448 @@
+/* =========================================
+   V6.2 PREMIUM FINANCIAL INSIGHTS
+========================================= */
+
+#dashboard .lower-grid {
+
+    gap: 16px;
+}
+
+#dashboard .lower-grid > .content-section {
+
+    position: relative;
+
+    padding: 20px;
+
+    border-radius: 19px;
+
+    background: var(--surface);
+
+    box-shadow: var(--shadow);
+}
+
+#dashboard .lower-grid h3 {
+
+    color: var(--text);
+
+    font-size: 16px;
+
+    font-weight: 750;
+
+    letter-spacing: -.3px;
+}
+
+/* PROFESSIONAL CHART PANELS */
+
+#dashboard .chart-container {
+
+    height: 250px;
+
+    margin-top: 16px;
+
+    padding: 0;
+
+    background: transparent;
+}
+
+#dashboard .chart-container.v62-chart-empty {
+
+    height: auto;
+
+    min-height: 170px;
+
+    margin-top: 14px;
+
+    padding: 0;
+}
+
+.v62-chart-placeholder {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 170px;
+
+    padding: 16px;
+
+    border: 1px dashed var(--border);
+
+    border-radius: 15px;
+
+    background: var(--surface-soft);
+
+    text-align: center;
+}
+
+.v62-chart-symbol {
+
+    display: grid;
+
+    place-items: center;
+
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 16px;
+
+    background: var(--primary-soft);
+
+    color: var(--primary-dark);
+
+    font-size: 35px;
+
+    font-weight: 700;
+
+    line-height: 1;
+}
+
+.v62-symbol-ring {
+
+    border-radius: 50%;
+}
+
+.v62-chart-placeholder strong {
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-weight: 750;
+}
+
+.v62-chart-placeholder p {
+
+    max-width: 260px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+/* PREMIUM EMPTY STATE CARDS */
+
+.v62-mini-empty {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 13px;
+
+    background: var(--surface-soft);
+}
+
+.v62-mini-icon {
+
+    display: grid;
+
+    place-items: center;
+
+    flex: 0 0 43px;
+
+    width: 43px;
+
+    height: 43px;
+
+    border-radius: 13px;
+
+    background: var(--primary-soft);
+
+    color: var(--primary-dark);
+
+    font-size: 23px;
+
+    font-weight: 750;
+}
+
+.v62-mini-copy {
+
+    min-width: 0;
+}
+
+.v62-mini-copy strong {
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-weight: 750;
+}
+
+.v62-mini-copy p {
+
+    margin-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* QUICK ACTIONS */
+
+.v62-action {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 42px;
+
+    padding: 10px 14px;
+
+    margin-top: 4px;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    background: var(--primary-soft);
+
+    color: var(--primary-dark);
+
+    font-size: 12px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        border-color .2s;
+}
+
+.v62-action:hover {
+
+    border-color: var(--primary);
+}
+
+/* SAVINGS PROGRESS */
+
+.v62-savings-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.v62-savings-header strong {
+
+    color: var(--success);
+
+    font-size: clamp(20px, 2.5vw, 27px);
+
+    font-weight: 800;
+
+    letter-spacing: -.6px;
+
+    overflow-wrap: anywhere;
+}
+
+.v62-progress-tag {
+
+    padding: 5px 10px;
+
+    border-radius: 30px;
+
+    background: var(--success-soft);
+
+    color: var(--success);
+
+    font-size: 11px;
+
+    font-weight: 750;
+}
+
+.v62-progress-track {
+
+    width: 100%;
+
+    height: 9px;
+
+    margin: 8px 0;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: var(--border);
+}
+
+.v62-progress-fill {
+
+    height: 100%;
+
+    width: 0;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #7650e8,
+        #9c83f5
+    );
+
+    transition: width .4s ease;
+}
+
+.v62-small-text {
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+/* FINANCIAL HEALTH */
+
+#healthScore {
+
+    display: block;
+
+    color: var(--primary-dark);
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+#healthScore.v62-unavailable {
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    letter-spacing: -.3px;
+}
+
+#healthExplanation {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.6;
+}
+
+#dashboardSavings {
+
+    margin-top: 12px;
+
+    padding-bottom: 18px;
+}
+
+/* PREMIUM MOBILE INSIGHTS */
+
+@media screen and (max-width: 680px) {
+
+    #dashboard .lower-grid {
+
+        gap: 12px;
+
+        margin-top: 12px;
+    }
+
+    #dashboard .lower-grid > .content-section {
+
+        padding: 16px;
+
+        border-radius: 17px;
+    }
+
+    #dashboard .lower-grid h3 {
+
+        font-size: 16px;
+
+        line-height: 1.4;
+    }
+
+    #dashboard .chart-container {
+
+        height: 215px;
+    }
+
+    #dashboard .chart-container.v62-chart-empty {
+
+        height: auto;
+
+        min-height: 135px;
+    }
+
+    .v62-chart-placeholder {
+
+        min-height: 135px;
+
+        padding: 12px;
+
+        gap: 6px;
+    }
+
+    .v62-chart-symbol {
+
+        width: 45px;
+
+        height: 45px;
+
+        font-size: 28px;
+    }
+
+    .v62-mini-empty {
+
+        padding: 11px;
+
+        gap: 10px;
+    }
+
+    .v62-action {
+
+        min-height: 44px;
+    }
+
+    #healthScore {
+
+        font-size: 28px;
+    }
+}
+
+/* PRINT COMPATIBILITY */
+
+@media print {
+
+    .v62-action {
+        display: none !important;
+    }
+}
+
+/* END OF V6.2 FINANCIAL INSIGHTS */

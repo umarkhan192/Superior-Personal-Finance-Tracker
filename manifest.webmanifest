@@ -1,0 +1,41 @@
+{
+    "name": "SUPERIOR Personal Finance Tracker",
+    "short_name": "SUPERIOR Finance",
+    "description": "Smart personal finance and student budget management.",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f3f4fa",
+    "theme_color": "#594ce0",
+    "lang": "en",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "pwa-icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "pwa-icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "Financial Dashboard",
+            "url": "./index.html"
+        },
+        {
+            "name": "Assignment Maker",
+            "url": "./assignment.html"
+        },
+        {
+            "name": "Offline Live Demo",
+            "url": "./demo.html"
+        }
+    ]
+}

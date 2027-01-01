@@ -1,0 +1,81 @@
+/* Each palette has its own surface, accent, and high-contrast dark foreground. */
+[data-palette=forest],[data-swatch=forest]{--ink:#0b3935;--tone:#096b58;--light:#8ce1c3;--wash:#e1f3ea;--canvas:#f5f7f5;--plot:#11806b}
+[data-palette=ocean],[data-swatch=ocean]{--ink:#102c50;--tone:#185aaa;--light:#99caff;--wash:#e6f0ff;--canvas:#f4f7fb;--plot:#3076cd}
+[data-palette=iris],[data-swatch=iris]{--ink:#302251;--tone:#6244c4;--light:#c9b6ff;--wash:#f0ebff;--canvas:#f7f6fb;--plot:#7554d2}
+[data-palette=clay],[data-swatch=clay]{--ink:#4c2923;--tone:#a34529;--light:#ffbb9d;--wash:#fbece4;--canvas:#faf7f4;--plot:#bf5938}
+@media screen{
+body[data-palette]{--accent:var(--tone);--focus:var(--plot);--flow:var(--plot)}
+body[data-palette]:not(.dark-mode){--primary:var(--tone);--primary-dark:var(--tone);--primary-soft:var(--wash);--background:var(--canvas);--text:#182327;--muted:#58656b;--border:#dee4e4;--surface-soft:var(--canvas);--stroke:#e6ebeb}
+body.dark-mode[data-palette]{--background:#111618;--surface:#1b2124;--surface-soft:#242d30;--text:#f4f6f7;--muted:#b4c1c5;--border:#374246;--stroke:#303b40;--primary:var(--light);--primary-dark:var(--light);--primary-soft:color-mix(in srgb,var(--tone) 36%,#171f22);--flow:var(--light);--focus:var(--light)}
+body[data-palette],body[data-palette] :is(button,input,select,textarea,kbd){font-family:"Plus Jakarta Sans","Segoe UI",sans-serif}
+body[data-palette] #pageTitle{font-weight:750;letter-spacing:-.045em}
+body[data-palette] #dashboard .snapshot .metric.balance,.sample-board,.intro .sample-board{background:linear-gradient(115deg,var(--ink),var(--tone));box-shadow:none}
+#dashboard .metric.balance .filigree{opacity:.33}
+#mainContent #mobileTabbar .mobile-add-icon,#mainContent .add-button,#guideToggle,#guideBar,.guide-field button{background:var(--accent);box-shadow:none;color:white}
+#dashboard .finance-guide{background:var(--surface);border-color:var(--border)}
+#dashboard .guide-head svg{color:var(--primary)}
+#mainContent .module-symbol{color:var(--primary);background:var(--primary-soft)}
+#sidebar{background:var(--surface);border-right:1px solid var(--border);color:var(--text);box-shadow:none}
+#sidebar .logo{height:78px;padding-inline:20px;color:var(--text);gap:11px}
+#sidebar .logo svg{width:34px;height:34px}
+#sidebar .logo rect{fill:var(--tone);rx:10px}
+#sidebar .logo path:first-of-type{fill:var(--light)}
+#sidebar .logo path:nth-of-type(2){fill:var(--wash)}
+#sidebar .logo span{font-size:19px;font-weight:760;letter-spacing:-.045em}
+#sidebar .logo small,#sidebar .rail-person small{color:var(--muted);font-weight:500;letter-spacing:0}
+#sidebar .rail-scroll{padding:5px 12px 18px;scrollbar-width:thin;scrollbar-color:transparent transparent;scrollbar-gutter:stable}
+#sidebar .rail-scroll:hover{scrollbar-color:var(--border) transparent}
+#sidebar .nav-label{color:var(--muted);font-size:10px;letter-spacing:.105em;font-weight:700;margin:0 10px 7px}
+#sidebar .navigation+.nav-label{margin-top:19px;padding-top:17px;border-top:1px solid var(--border)}
+#sidebar .navigation{gap:2px}
+#sidebar .navigation a,#sidebar #assignmentLink,#sidebar #sftInstallApp{border-radius:9px;color:var(--text);gap:10px;font-weight:520;letter-spacing:-.015em;font-size:13px;line-height:1.4;padding:8px 10px;min-height:38px;box-shadow:none}
+#sidebar .navigation a:hover,#sidebar #sftInstallApp:hover{background:var(--surface-soft);color:var(--primary-dark)}
+#sidebar .navigation a.active{background:var(--primary-soft);color:var(--primary-dark);font-weight:720;box-shadow:none}
+#sidebar .nav-icon svg{width:18px;height:18px}
+#sidebar .nav-icon{flex:0 0 18px;color:var(--muted)}
+#sidebar .active .nav-icon{color:inherit}
+#sidebar .rail-bottom{background:var(--surface);border-top:1px solid var(--border);padding-block:12px max(12px,env(safe-area-inset-bottom))}
+#sidebar .rail-profile{color:var(--text)}
+#sidebar #avatar{background:var(--primary-soft);color:var(--primary-dark)}
+#sidebar #authOpen{font-size:11px;color:var(--primary-dark)}
+#sidebar #drawerClose{color:var(--text);background:var(--surface-soft);border-color:var(--border)}
+#sidebar :focus-visible{outline:2px solid var(--focus);outline-offset:1px}
+.palette-strip,.swatches,.preset-grid button{display:flex;align-items:center}
+.palette-strip{justify-content:space-between;border-top:1px solid var(--border);padding:6px 11px 6px 20px;font-weight:650;font-size:12px;color:var(--muted)}
+.swatches button,.preset-grid button{cursor:pointer;background:none;border:0;padding:0;color:var(--text)}
+.swatches button{display:grid;place-items:center;width:32px;height:36px}
+[data-swatch]::before{content:"";display:block;width:17px;height:17px;background:var(--tone);border-radius:50%}
+[data-swatch][aria-pressed=true]::before{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--primary-dark)}
+.preset-box{margin-top:16px}
+.preset-box p,.preset-box small{font-size:13px;color:var(--muted);line-height:1.6}
+.preset-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.preset-grid button{border:1px solid var(--border);border-radius:12px;padding:16px;gap:13px;font-weight:650;background:var(--surface)}
+.preset-grid button[aria-pressed=true]{border-color:var(--primary-dark)}
+}
+@media screen and (min-width:901px){
+ :root{--sidebar-width:238px}
+ #sidebar #assignmentLink{gap:8px}
+}
+@media screen and (min-width:901px) and (max-width:1150px){
+ :root{--sidebar-width:216px}
+ #sidebar .rail-scroll{padding-inline:8px}
+ #sidebar #assignmentLink{padding-inline:8px;font-size:12.5px}
+}
+@media screen and (max-width:900px){
+ #sidebar .navigation a,#sidebar #assignmentLink,#sidebar #sftInstallApp{min-height:45px;font-size:14px}
+ #sidebar .rail-scroll{scrollbar-width:none}
+ .swatches button{width:44px;height:44px}
+ #sidebar.open{box-shadow:0 12px 52px #101d3030}
+}
+@media screen and (max-height:540px){
+ #sidebar .logo{height:55px}
+ #sidebar .rail-bottom,.palette-strip{padding-block:3px}
+}
+@media screen{
+ body[data-palette]{word-spacing:.045em}
+ body[data-palette=forest]{--teal:#cc8536}
+ body.dark-mode[data-palette=forest]{--teal:#efae60}
+ #sidebar .navigation a{word-spacing:.03em}
+ #sidebar .palette-strip{flex-shrink:0}
+ #sidebar .logo,#sidebar .rail-bottom{flex-shrink:0}
+}

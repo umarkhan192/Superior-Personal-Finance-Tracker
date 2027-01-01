@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="SUPERIOR Personal Finance Tracker - manage income, expenses, budgets and savings in PKR.">
+<title>SUPERIOR | Smart Personal Finance</title>
+<link rel="stylesheet" href="style.css?v=9.0-p10">
+<!-- V7.6 PROGRESSIVE WEB APP -->
+
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="apple-touch-icon" href="pwa-icons/icon-192.png">
+
+<meta name="theme-color" content="#594ce0">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<script src="pwa.js" defer></script>
+
+<link rel="icon" type="image/png" href="pwa-icons/icon-192.png">
+<!-- V7.6.1 UNIVERSITY LOGO -->
+
+</head>
+<body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
+<noscript><p>This application requires JavaScript to manage financial records.</p></noscript>
+<div class="dashboard">
+<div id="drawerShade" aria-hidden="true" hidden></div>
+<aside class="sidebar" id="sidebar" aria-label="All pages">
+<button id="drawerClose" type="button" aria-label="Close menu">×</button>
+<a class="logo" href="#dashboard" aria-label="Superior Finance home">
+<svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+<rect width="40" height="40" rx="13" fill="#5c4ce4"/>
+<path d="M28 9H17a7 7 0 0 0-6.3 10l5 2.6L29 14z" fill="#c8c5ff"/>
+<path d="M12 31h11a7 7 0 0 0 6.3-10l-5-2.6L11 26z" fill="#b4f7e2"/>
+<path d="M10 19 28 9l2 6-18 10z" fill="#fff"/></svg>
+<span>Superior<small>Finance Tracker</small></span></a>
+<div class="rail-scroll"><p class="nav-label">Workspace</p><nav class="navigation" aria-label="Workspace">
+<a href="#dashboard" data-page="dashboard" class="active">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z"/></svg></span>Dashboard</a>
+<a href="#wallets" data-page="wallets"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8V5a1 1 0 0 0-1-1H6a3 3 0 0 0 0 6h15v10H6a3 3 0 0 1-3-3V7M21 13h-5v4h5"/></svg></span>Wallets</a>
+<a href="#transactions" data-page="transactions">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg></span>Transactions</a>
+<a href="#income" data-page="income">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 7v11h11"/></svg></span>Income</a>
+<a href="#expenses" data-page="expenses">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span>Expenses</a>
+<a id="assignmentLink" href="assignment.html" target="_blank" rel="noopener"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5v18h14V9M9 15l1-4 9-9 3 3-9 9-4 1zM9 18h6"/></svg></span>Assignment Maker<svg width="15" height="15" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</nav>
+<p class="nav-label">Planning</p><nav class="navigation" aria-label="Planning">
+<a href="#budgets" data-page="budgets">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h13v4M3 8h18v12H5a2 2 0 0 1-2-2ZM21 12h-6v4h6"/></svg></span>Budgets</a>
+<a href="#savings" data-page="savings">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5M12 12l8-8M17 7V3l4-2v5l-4 1"/></svg></span>Savings Goals</a>
+<a href="#bills" data-page="bills">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 5h5"/></svg></span>Bills</a>
+<a href="#debts" data-page="debts">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 10h20M6 15h3"/></svg></span>Debt &amp; Loans</a>
+<a href="#recurring" data-page="recurring">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-7l2 2m0-5v5h-5M21 12a9 9 0 0 1-15 7l-2-2m0 5v-5h5"/></svg></span>Recurring</a>
+<a href="#calendar" data-page="calendar">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h1m5 0h1m-7 3h1"/></svg></span>Calendar
+</a>
+</nav>
+<p class="nav-label">Insights</p><nav class="navigation" aria-label="Insights">
+<a href="#analytics" data-page="analytics">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17M8 16v-5m5 5V5m5 11V9"/></svg></span>Analytics</a>
+<a href="#comparison" data-page="comparison">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h6v12H4zM14 3h6v18h-6z"/></svg></span>Monthly Comparison
+</a>
+<a href="#reports" data-page="reports">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 12h6m-6 4h5"/></svg></span>Reports</a>
+<a href="#calculator" data-page="calculator">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5zM9 6h6m-6 5h.5m5 0h.5m-6 4h.5m5 0h.5m-6 4h.5m5 0h.5"/></svg></span>Calculator</a>
+<a href="#assistant" data-page="assistant">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4 8 10l-6 2 6 2 2 6 2-6 6-2-6-2zM18 2v6m-3-3h6"/></svg></span>Smart Assistant</a>
+</nav>
+<p class="nav-label">Account</p><nav class="navigation" aria-label="Account">
+<a href="#notifications" data-page="notifications">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0v4l2 3H4l2-3zM10 20q2 2 4 0"/></svg></span>Notifications</a>
+<a href="#profile" data-page="profile">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0"/></svg></span>Profile</a>
+<a href="#settings" data-page="settings">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M7 4h4v6H7zM3 17h10m4 0h4m-8-3h4v6h-4z"/></svg></span>Settings</a>
+<a href="#about" data-page="about">
+<span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 16v-5m0-3v.1"/></svg></span>About Project</a>
+<a id="v75DemoLink" href="demo.html"><span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3 20 12 5 21Z"/></svg></span>Live Demo</a>
+</nav>
+<button type="button" id="sftInstallApp">
+    <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>
+    Install App
+</button>
+</div>
+<div class="palette-strip"><span data-palette-name>Forest</span><div class="swatches" role="group" aria-label="Theme presets"></div></div>
+<div class="rail-bottom">
+<button type="button" class="rail-profile" id="railProfile" aria-label="Open profile">
+<span id="avatar">S</span><span class="rail-person"><b id="accountName">Guest</b><small id="accountHint">Personal account</small></span></button>
+<button type="button" id="authOpen" title="Sign in">Sign in</button>
+</div>
+</aside>
+<main class="main-content" id="mainContent" tabindex="-1">
+<header class="topbar">
+<div class="topbar-left">
+<button type="button" id="menuToggle" aria-expanded="false" class="menu-toggle" aria-label="Open navigation" aria-controls="sidebar"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h11"/></svg></button>
+<div><h1 id="pageTitle" tabindex="-1">Dashboard</h1>
+<p class="welcome-text"><span id="welcomeText">Your financial workspace</span><span id="sampleTag" hidden>Demo</span></p></div>
+</div>
+<div class="topbar-actions">
+<button type="button" id="quickSearch" class="circle-btn" aria-label="Find pages and transactions" title="Find pages and transactions (Ctrl K)"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button type="button" id="themeToggle" class="circle-btn" aria-label="Dark mode" title="Switch theme"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg></button>
+<button type="button" id="alerts" class="circle-btn" aria-label="Notifications" title="Notifications"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10a6 6 0 0 1 12 0c0 4 2 5 2 7H4c0-2 2-3 2-7M10 20q2 2 4 0"/></svg><span id="notificationDot" hidden></span></button>
+<button type="button" class="add-button" data-action="add-transactions"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add transaction</button>
+</div>
+</header>
+<div class="sync-line"><p id="connectionStatus" role="status">Opening your workspace…</p><button type="button" id="retryData" hidden>Retry</button></div>
+<div id="appMessage" role="status" aria-live="polite"></div>
+<section id="dashboard" class="page content-section" data-view="dashboard">
+<div id="guestHome" hidden>
+ <div class="intro">
+   <div><p class="intro-brand">SUPERIOR FINANCE</p>
+   <h2>Where did your <br>money go?</h2>
+   <p>Track your spending, plan for bills and see what’s left in your budget each day.</p>
+   <div class="intro-actions"><button id="getStarted" type="button" class="add-button">Sign in <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" id="createAccount" class="secondary-button" hidden>Sign up</button><a id="activityAction" href="demo.html">Explore demo <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div></div>
+   <div class="sample-figure" aria-label="Fictional example"><div class="sample-board"><svg class="filigree" aria-hidden="true" viewBox="0 0 426 190" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".9"><path d="M100 228C280 167 190 30 470 12"/><path d="M103 228C284 163 196 34 470 15"/><path d="M106 228C288 159 202 38 470 18"/><path d="M109 228C292 155 208 42 470 21"/><path d="M112 228C296 151 214 46 470 24"/><path d="M115 228C300 147 220 50 470 27"/><path d="M118 228C304 143 226 54 470 30"/><path d="M121 228C308 139 232 58 470 33"/><path d="M124 228C312 135 238 62 470 36"/><path d="M127 228C316 131 244 66 470 39"/><path d="M130 228C320 127 250 70 470 42"/><path d="M133 228C324 123 256 74 470 45"/><path d="M136 228C328 119 262 78 470 48"/><path d="M139 228C332 115 268 82 470 51"/><path d="M142 228C336 111 274 86 470 54"/><path d="M145 228C340 107 280 90 470 57"/><path d="M148 228C344 103 286 94 470 60"/><path d="M151 228C348 99 292 98 470 63"/><path d="M154 228C352 95 298 102 470 66"/><path d="M157 228C356 91 304 106 470 69"/><path d="M160 228C360 87 310 110 470 72"/><path d="M163 228C364 83 316 114 470 75"/><path d="M166 228C368 79 322 118 470 78"/><path d="M169 228C372 75 328 122 470 81"/><path d="M172 228C376 71 334 126 470 84"/><path d="M175 228C380 67 340 130 470 87"/><path d="M178 228C384 63 346 134 470 90"/><path d="M181 228C388 59 352 138 470 93"/><path d="M184 228C392 55 358 142 470 96"/><path d="M187 228C396 51 364 146 470 99"/><path d="M190 228C400 47 370 150 470 102"/></svg><span>Example balance</span><strong>Rs. 27,370</strong>
+    <div class="example-pair"><span><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 7v11h11"/></svg> Rs. 45,800</span><span><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg> Rs. 18,430</span></div></div>
+   <div class="sample-ledger"><span>Monthly budget</span><strong>61.4% used</strong><div><i></i></div></div></div>
+ </div>
+ <div class="guest-tools"><h2>Student tools</h2><div>
+ <a href="assignment.html" class="open-maker" target="_blank" rel="noopener"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5v18h14V9M9 15l1-4 9-9 3 3-9 9-4 1zM9 18h6"/></svg><span><strong>Assignment Maker</strong><small>Write, format and export your work.</small></span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+ <button id="guestCalc" type="button"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h14v20H5zM9 6h6m-6 5h.5m5 0h.5m-5 5h.5m5 0h.5"/></svg><span><strong>Calculator</strong><small>Explore monthly savings and payments.</small></span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+ </div></div>
+</div>
+<div id="homeBody">
+<div class="period-row"><h2>Monthly overview</h2>
+<div class="period-nav"><button id="thisPeriod" hidden>Today</button>
+<div class="period-picker">
+<button id="prevPeriod" aria-label="Previous month"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg></button><label><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 14h1m5 0h1"/></svg><span id="monthCaption"></span><select id="periodSelect" aria-label="Dashboard month"></select></label>
+<button id="nextPeriod" aria-label="Next month"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg></button></div></div></div>
+<div class="overview snapshot">
+ <article class="metric balance"><svg class="filigree" aria-hidden="true" viewBox="0 0 426 190" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".9"><path d="M100 228C280 167 190 30 470 12"/><path d="M103 228C284 163 196 34 470 15"/><path d="M106 228C288 159 202 38 470 18"/><path d="M109 228C292 155 208 42 470 21"/><path d="M112 228C296 151 214 46 470 24"/><path d="M115 228C300 147 220 50 470 27"/><path d="M118 228C304 143 226 54 470 30"/><path d="M121 228C308 139 232 58 470 33"/><path d="M124 228C312 135 238 62 470 36"/><path d="M127 228C316 131 244 66 470 39"/><path d="M130 228C320 127 250 70 470 42"/><path d="M133 228C324 123 256 74 470 45"/><path d="M136 228C328 119 262 78 470 48"/><path d="M139 228C332 115 268 82 470 51"/><path d="M142 228C336 111 274 86 470 54"/><path d="M145 228C340 107 280 90 470 57"/><path d="M148 228C344 103 286 94 470 60"/><path d="M151 228C348 99 292 98 470 63"/><path d="M154 228C352 95 298 102 470 66"/><path d="M157 228C356 91 304 106 470 69"/><path d="M160 228C360 87 310 110 470 72"/><path d="M163 228C364 83 316 114 470 75"/><path d="M166 228C368 79 322 118 470 78"/><path d="M169 228C372 75 328 122 470 81"/><path d="M172 228C376 71 334 126 470 84"/><path d="M175 228C380 67 340 130 470 87"/><path d="M178 228C384 63 346 134 470 90"/><path d="M181 228C388 59 352 138 470 93"/><path d="M184 228C392 55 358 142 470 96"/><path d="M187 228C396 51 364 146 470 99"/><path d="M190 228C400 47 370 150 470 102"/></svg>
+ <div class="metric-title">Net balance<button id="mask" aria-label="Hide balance" title="Hide balance" aria-pressed="false"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></button></div>
+ <strong id="netBalance">—</strong>
+ <button id="periodRows"><span id="activityCaption">View transactions</span><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+ </article>
+ <button type="button" class="metric Income" id="toIncome" title="View income for this month">
+ <span class="metric-title"><span class="symbol"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 7v11h11"/></svg></span>Income<span class="jump"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
+ <strong id="totalIncome">—</strong>
+ <span class="metric-bottom"><span id="changeIncome"></span><svg aria-hidden="true" id="sparkIncome" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></span>
+</button><button type="button" class="metric Expenses" id="toExpenses" title="View expenses for this month">
+ <span class="metric-title"><span class="symbol"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg></span>Expenses<span class="jump"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></span></span>
+ <strong id="totalExpenses">—</strong>
+ <span class="metric-bottom"><span id="changeExpenses"></span><svg aria-hidden="true" id="sparkExpenses" viewBox="0 0 100 30" preserveAspectRatio="none"></svg></span>
+</button>
+</div>
+<section class="finance-guide" aria-label="Smart Finance Assistant">
+ <div class="guide-band">
+ <div class="guide-copy">
+ <div class="guide-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2Q11 11 20 12Q11 13 10 22Q9 13 0 12Q9 11 10 2M19 0Q19 5 24 5Q19 6 19 10Q18 6 14 5Q18 5 19 0"/></svg>Monthly brief <span id="guideLabel"></span></div>
+ <p id="guideReply" aria-live="polite" aria-atomic="true"></p>
+ </div>
+ <div id="guideMeter" hidden><div>Budget <b id="guidePct"></b></div><div class="guide-track"><i id="guideBar"></i></div></div>
+ <button id="guideToggle" type="button" aria-controls="guideTools" aria-expanded="false">Ask Finance ↗</button>
+ </div>
+ <form id="guideTools" hidden autocomplete="off">
+ <div class="guide-topics"><button type="button" data-guide="summary">Overview</button><button type="button" data-guide="top">Top expense</button><button type="button" data-guide="budget">Budget alerts</button><button type="button" data-guide="saving">Savings rate</button><button type="button" data-guide="compare">Last month</button><button type="button" data-guide="scenario">What if I cut 10%?</button></div>
+ <div class="guide-field"><input id="guideInput" aria-label="Ask about your month" placeholder="Where did I spend the most?" required maxlength="180"><button type="submit">Ask ↑</button></div>
+ <small>Local calculations · English and Roman Urdu keywords · Answers use the selected month</small>
+ </form>
+</section>
+<div class="home-grid">
+ <article class="home-panel flow-card">
+ <header><h3>Cash flow</h3><select id="flowSpan" aria-label="Cash flow range"><option value="6">6 months</option><option value="3">3 months</option><option value="week">By week</option><option value="daily">Daily net</option></select></header>
+ <div class="flow-key"><span>Income</span><span>Expenses</span><output id="flowHint"></output></div>
+ <div id="cashChart"></div>
+ <details id="flowDetails"><summary>View exact amounts</summary><div class="ledger-scroll" tabindex="0" role="region" aria-label="Cash flow values"><table id="flowValues"><thead><tr><th scope="col">Period</th><th scope="col">Income</th><th scope="col">Spent</th><th scope="col">Net</th></tr></thead><tbody></tbody></table></div></details>
+ </article>
+ <article class="home-panel ring-card">
+ <header><h3>Spending by category</h3><button class="icon-link" id="categoryAll" title="View expenses" aria-label="View all expenses"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></header>
+ <div class="distribution" id="distribution"></div>
+ </article>
+ <article class="home-panel recent-card">
+ <header><h3>Recent transactions</h3><button class="text-link" id="viewRows">View all <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></header>
+ <div id="recentTransactions"></div>
+ </article>
+ <div class="home-stack">
+ <article class="home-panel budget-box">
+ <header><h3>Monthly budget</h3><button class="text-link" id="setBudget">Manage <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></header>
+ <div class="budget-text"><strong id="remainingBalance"></strong><span id="remainingCaption"></span></div>
+ <div class="budget-meter"><div id="budgetProgress"></div></div>
+ <div class="budget-labels"><span id="budgetPercentage"></span><b id="budgetAmount"></b></div>
+ </article>
+ <article class="home-panel goals-box"><header><h3>Savings goals</h3></header>
+ <div id="dashboardSavings" aria-live="polite"></div></article>
+ </div>
+</div>
+<div id="todayInsights"><h2 class="daily-title">This month’s insights</h2><div id="insightPanels"></div></div>
+</div>
+</section>
+<section id="income" class="page content-section" data-view="income" hidden>
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Income management</h2>
+</div>
+<button type="button" class="secondary-button" data-action="add-income">Add income</button>
+</div>
+<div class="transaction-filters">
+<input type="search" id="incomeSearch" placeholder="Search transactions" aria-label="Search income">
+<input type="month" id="incomeMonth" aria-label="Filter by month">
+<select id="incomeCategory" aria-label="Filter category">
+<option value="">All categories</option>
+</select>
+</div>
+<div id="incomeList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="expenses" class="page content-section" data-view="expenses" hidden>
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Expense management</h2>
+</div>
+<button type="button" class="secondary-button" data-action="add-expenses">Add expense</button>
+</div>
+<div class="transaction-filters">
+<input type="search" id="expensesSearch" placeholder="Search transactions" aria-label="Search expenses">
+<input type="month" id="expensesMonth" aria-label="Filter by month">
+<select id="expensesCategory" aria-label="Filter category">
+<option value="">All categories</option>
+</select>
+</div>
+<div id="expensesList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="wallets" class="page content-section" data-view="wallets" hidden>
+ <div class="section-heading"><div><h2>My wallets</h2></div><button type="button" class="secondary-button" id="walletRefresh">Refresh</button></div>
+ <p id="walletState" role="status"></p>
+ <div id="walletBody" hidden>
+ <div class="wallet-top"><div><span>All wallets · PKR</span><strong id="walletTotal"></strong><small id="walletDate"></small></div>
+ <button type="button" id="walletAdd">+ Add entry</button></div>
+ <div id="walletCards" role="group" aria-label="Select source wallet"></div>
+ <div class="wallet-layout">
+ <form id="walletForm" autocomplete="off">
+ <h3>Record a transfer</h3>
+ <p>Log a move you made yourself. This does not send real money.</p>
+ <div class="wallet-pair">
+ <label>From<select id="walletFrom"></select></label>
+ <button type="button" id="walletSwap" aria-label="Swap wallets">⇄</button>
+ <label>To<select id="walletTo"></select></label>
+ </div>
+ <label>Amount (PKR)<span class="wallet-entry"><input id="walletAmount" inputmode="decimal" placeholder="0.00" maxlength="15" required><button id="walletMax" type="button">Max</button></span></label>
+ <label>Note (optional)<input id="walletNote" maxlength="100" placeholder="e.g. ATM withdrawal"></label>
+ <div id="walletPreview"></div>
+ <p id="walletFeedback" role="status"></p>
+ <div class="wallet-actions"><button type="button" id="walletEdit" hidden>Edit</button><button type="submit" id="walletSend">Review transfer</button></div>
+ </form>
+ <div class="wallet-history">
+ <h3>Activity</h3>
+ <div class="wallet-filters"><select id="walletFilter" aria-label="Filter activity by wallet"><option value="">All wallets</option></select><select id="walletKind" aria-label="Filter activity by type"><option value="">All activity</option><option value="transfer">Transfers</option><option value="income">Income</option><option value="expense">Expenses</option></select></div>
+ <div id="walletList"></div>
+ <button type="button" id="walletMore">Show more</button>
+ <button type="button" id="walletExport">Export transfer history</button>
+ </div>
+ </div>
+ <details class="wallet-info"><summary>How balances work</summary>
+ <p>Each wallet starts at zero and uses all recorded income and expenses through today in Pakistan. Missing or unfamiliar payment methods go to Other. Future entries are excluded. Editing or deleting older entries can make a wallet negative.</p>
+ <p>Transfers move the same amount out and in. They never count as spending or income. To correct a transfer, record the reverse move with a note. Transfers are separate from the standard backup and restore. Export history for a private reference copy.</p>
+ </details></div>
+</section>
+<section id="transactions" class="page content-section" data-view="transactions" hidden>
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>All transactions</h2>
+</div>
+<button type="button" class="secondary-button" data-action="add-transactions">Add transaction</button>
+</div>
+<div class="transaction-filters">
+<input type="search" id="transactionsSearch" placeholder="Search transactions" aria-label="Search transactions">
+<input type="month" id="transactionsMonth" aria-label="Filter by month">
+<select id="transactionsCategory" aria-label="Filter category">
+<option value="">All categories</option>
+</select>
+</div>
+<div class="ledger-tools"><div id="kindFilter" role="group" aria-label="Transaction type"><button type="button" data-ledger-kind="" aria-pressed="true">All</button><button type="button" data-ledger-kind="income" aria-pressed="false">Income</button><button type="button" data-ledger-kind="expense" aria-pressed="false">Expenses</button></div><button type="button" id="compactRows" aria-pressed="false">Compact</button></div>
+<button id="weekFilter" type="button" aria-label="Clear day range" hidden></button>
+<div id="transactionsList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="budgets" class="page content-section" data-view="budgets" hidden>
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Budget planner</h2>
+</div>
+</div>
+<form id="budgetForm" class="module-form">
+<label for="budgetMonth">Month</label>
+<input id="budgetMonth" name="budgetMonth" type="month" required>
+<label for="budgetCategory">Category (Overall for total budget)</label>
+<input id="budgetCategory" name="budgetCategory" type="text" required value="Overall" maxlength="80">
+<label for="budgetLimit">Budget limit (PKR)</label>
+<input id="budgetLimit" name="budgetLimit" type="number" min="0.01" max="999999999999.99" step="0.01" required>
+<button class="add-button" type="submit">Save</button>
+</form>
+<div id="budgetList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="savings" class="page content-section" data-view="savings" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Savings goals</h2>
+</div>
+</div>
+<form id="savingsForm" class="module-form">
+<label for="goalTitle">Goal name</label>
+<input id="goalTitle" name="goalTitle" type="text" required maxlength="120">
+<label for="goalTarget">Target amount (PKR)</label>
+<input id="goalTarget" name="goalTarget" type="number" min="0.01" max="999999999999.99" step="0.01" required>
+<label for="goalSaved">Already saved (PKR)</label>
+<input id="goalSaved" name="goalSaved" type="number" min="0" max="999999999999.99" step="0.01" value="0" required>
+<label for="goalDate">Target date</label>
+<input id="goalDate" name="goalDate" type="date" >
+<button class="add-button" type="submit">Save</button>
+</form>
+<div id="savingsList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="bills" class="page content-section" data-view="bills" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Bills management</h2>
+</div>
+</div>
+<form id="billForm" class="module-form">
+<label for="billTitle">Bill name</label>
+<input id="billTitle" name="billTitle" type="text" required maxlength="120">
+<label for="billAmount">Amount (PKR)</label>
+<input id="billAmount" name="billAmount" type="number" min="0.01" max="999999999999.99" step="0.01" required>
+<label for="billCategory">Category</label>
+<input id="billCategory" name="billCategory" type="text" required value="Utilities">
+<label for="billDue">Due date</label>
+<input id="billDue" name="billDue" type="date" required>
+<button class="add-button" type="submit">Save</button>
+</form>
+<div id="billsList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="debts" class="page content-section" data-view="debts" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Debt &amp; loans</h2>
+</div>
+</div>
+<form id="debtForm" class="module-form">
+<label for="debtPerson">Person or lender</label>
+<input id="debtPerson" name="debtPerson" type="text" required>
+<label for="debtTitle">Description</label>
+<input id="debtTitle" name="debtTitle" type="text" required>
+<label for="debtType">Type</label>
+<select id="debtType" name="debtType">
+<option value="borrowed">I borrowed</option>
+<option value="lent">I lent</option>
+</select>
+<label for="debtAmount">Total amount (PKR)</label>
+<input id="debtAmount" name="debtAmount" type="number" min="0.01" max="999999999999.99" step="0.01" required>
+<label for="debtPaid">Repaid amount (PKR)</label>
+<input id="debtPaid" name="debtPaid" type="number" min="0" max="999999999999.99" step="0.01" value="0" required>
+<label for="debtDue">Due date</label>
+<input id="debtDue" name="debtDue" type="date" >
+<label for="debtNotes">Notes</label>
+<input id="debtNotes" name="debtNotes" type="text" >
+<button class="add-button" type="submit">Save</button>
+</form>
+<div id="debtsList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="recurring" class="page content-section" data-view="recurring" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Recurring transactions</h2>
+</div>
+</div>
+<form id="recurringForm" class="module-form">
+<label for="recurringTitle">Title</label>
+<input id="recurringTitle" name="recurringTitle" type="text" required>
+<label for="recurringType">Type</label>
+<select id="recurringType" name="recurringType">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+<label for="recurringAmount">Amount (PKR)</label>
+<input id="recurringAmount" name="recurringAmount" type="number" min="0.01" max="999999999999.99" step="0.01" required>
+<label for="recurringCategory">Category</label>
+<input id="recurringCategory" name="recurringCategory" type="text" required>
+<label for="recurringFrequency">Frequency</label>
+<select id="recurringFrequency" name="recurringFrequency">
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+<option value="yearly">Yearly</option>
+</select>
+<label for="recurringDate">Next date</label>
+<input id="recurringDate" name="recurringDate" type="date" required>
+<button class="add-button" type="submit">Save</button>
+</form>
+<div id="recurringList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+
+<section id="calendar" class="page content-section" data-view="calendar" hidden>
+
+    <div class="section-heading">
+        <h2>Financial calendar</h2>
+    </div>
+
+    <div id="calGuest" class="v68-guest" hidden>
+        <strong>Sign in to see your financial calendar.</strong>
+
+        <button id="calSignIn" type="button" class="secondary-button">
+            Sign in
+        </button>
+    </div>
+
+    <div id="calWorkspace" hidden>
+
+        <div class="v68-calendar-top">
+
+            <button id="calPrev" type="button" aria-label="Previous month">
+                &lsaquo;
+            </button>
+
+            <h3 id="calMonthTitle" aria-live="polite"></h3>
+
+            <button id="calNext" type="button" aria-label="Next month">
+                &rsaquo;
+            </button>
+
+            <button id="calToday" type="button" class="secondary-button">
+                Today
+            </button>
+
+        </div>
+
+        <div class="v68-weekdays" aria-hidden="true">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+        </div>
+
+        <div id="calDays"
+            class="v68-days"
+            aria-label="Calendar dates">
+        </div>
+
+        <div class="v68-legend">
+            <span class="v68-income">Income</span>
+            <span class="v68-expense">Expense</span>
+            <span class="v68-reminder">Reminder</span>
+        </div>
+
+        <div id="calDetails"
+            class="v68-details"
+            aria-live="polite">
+        </div>
+    </div>
+
+</section>
+
+<section id="analytics" class="page content-section" data-view="analytics" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Financial analytics</h2>
+</div>
+</div>
+<label for="analyticsMonth">Month</label>
+<input type="month" id="analyticsMonth">
+<div class="lower-grid">
+<div class="chart-container">
+<canvas id="analyticsCategoryChart" role="img" aria-label="Expenses by category">
+</canvas>
+</div>
+<div class="chart-container">
+<canvas id="analyticsTrendChart" role="img" aria-label="Cash flow trend">
+</canvas>
+</div>
+</div>
+<div id="analyticsSummary" aria-live="polite">
+</div>
+</section>
+
+<section id="comparison"
+class="page content-section"
+data-view="comparison" hidden>
+
+    <div class="section-heading">
+        <h2>Monthly comparison</h2>
+    </div>
+
+    <div id="cmpGuest" class="v68-guest" hidden>
+
+        <strong>
+            Sign in to compare your financial activity.
+        </strong>
+
+        <button id="cmpSignIn"
+            type="button"
+            class="secondary-button">
+            Sign in
+        </button>
+
+    </div>
+
+    <div id="cmpWorkspace" hidden>
+
+        <div class="v69-controls">
+
+            <label for="cmpMonth">
+                Compare month
+            </label>
+
+            <input id="cmpMonth" type="month">
+
+            <button id="cmpCurrent"
+                type="button"
+                class="secondary-button">
+                This month
+            </button>
+
+        </div>
+
+        <p id="cmpPeriod" class="v69-period"></p>
+
+        <div id="cmpMetrics"
+            class="v69-metrics"
+            aria-live="polite">
+        </div>
+
+        <div id="cmpCategories"
+            class="v69-categories">
+        </div>
+
+    </div>
+
+</section>
+
+<section id="reports" class="page content-section" data-view="reports" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Financial reports</h2>
+</div>
+</div>
+<div class="module-form">
+<label for="reportFrom">From</label>
+<input id="reportFrom" name="reportFrom" type="date" >
+<label for="reportTo">To</label>
+<input id="reportTo" name="reportTo" type="date" >
+<button type="button" class="secondary-button" data-action="generate-report">Generate report</button>
+<button type="button" class="secondary-button" data-action="export-csv">Export CSV</button>
+<button type="button" class="secondary-button" data-action="print-report">Print / Save PDF</button>
+</div>
+<div id="reportSummary">
+</div>
+<div id="reportList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="calculator" class="page content-section" data-view="calculator" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Financial calculator</h2>
+</div>
+</div>
+<form id="calculatorForm" class="module-form">
+<label for="calculatorType">Calculation</label>
+<select id="calculatorType" name="calculatorType">
+<option value="savings">Savings target</option>
+<option value="loan">Loan installment</option>
+<option value="compound">Compound growth</option>
+</select>
+<label for="calcPrincipal">Amount (PKR)</label>
+<input id="calcPrincipal" name="calcPrincipal" type="number" min="0" step="0.01" required>
+<label for="calcRate">Annual interest (%)</label>
+<input id="calcRate" name="calcRate" type="number" min="0" step="0.01" value="0" required>
+<label for="calcMonths">Months</label>
+<input id="calcMonths" name="calcMonths" type="number" min="1" max="1200" step="1" required>
+<button class="add-button" type="submit">Calculate</button>
+</form>
+<output id="calculatorResult" aria-live="polite">
+</output>
+</section>
+<section id="assistant" class="page content-section" data-view="assistant" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Smart financial assistant</h2>
+</div>
+<button type="button" class="secondary-button" data-action="refresh-insights">Refresh insights</button>
+</div>
+<p>Rule-based insights from your recorded income, expenses and budgets. No external AI service.</p>
+<div id="assistantInsights" aria-live="polite">
+</div>
+</section>
+<section id="notifications" class="page content-section" data-view="notifications" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Notifications</h2>
+</div>
+</div>
+<div id="notificationList" class="transaction-list" aria-live="polite">
+<p class="empty-state">No records loaded.</p>
+</div>
+</section>
+<section id="profile" class="page content-section" data-view="profile" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>User profile</h2>
+</div>
+</div>
+<p class="identity-caption">Account email</p><p id="profileEmail">Not signed in</p>
+<form id="profileForm" class="module-form">
+<label for="profileName">Full name</label>
+<input id="profileName" name="profileName" type="text" autocomplete="name" maxlength="120" required>
+<button class="add-button" type="submit">Save</button>
+</form>
+</section>
+<section id="settings" class="page content-section" data-view="settings" hidden>
+
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>Settings</h2>
+</div>
+</div>
+<div class="preset-box"><h3>Theme presets</h3><p>Choose a colour palette for this browser. Light and dark mode work with every palette.</p><div class="preset-grid" role="group" aria-label="Theme presets"></div><small id="paletteStatus" role="status"></small></div>
+<form id="settingsForm" class="module-form">
+<p class="currency-line">Display currency <b>PKR</b></p>
+<label for="settingsTheme">Display mode</label>
+<select id="settingsTheme" name="settingsTheme">
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+<label>
+<input type="checkbox" id="settingsNotifications" checked> Enable in-app notifications</label>
+<button class="add-button" type="submit">Save</button>
+</form>
+<div class="setting-row">
+<button type="button" class="secondary-button" data-action="backup">Export backup (excludes transfers)</button>
+<label for="restoreFile">Restore backup (JSON)</label>
+<input id="restoreFile" type="file" accept=".json,application/json">
+</div>
+<button type="button" class="secondary-button" data-action="import-legacy" disabled>Import old transactions (Coming soon)</button>
+<button type="button" class="secondary-button" data-action="reset-password">Reset password</button>
+</section>
+<section id="about" class="page content-section" data-view="about" hidden>
+<div class="section-heading">
+<div>
+<p class="eyebrow">SUPERIOR FINANCE</p>
+<h2>About project</h2>
+</div>
+</div>
+<footer class="finance-footer sft-project" aria-label="Project information and credits">
+    <div class="sft-project-hero">
+        <div class="sft-project-brand">
+            <span class="sft-brand-mark" aria-hidden="true">S<span>.</span></span>
+            <div>
+                <p class="sft-project-wordmark">SUPERIOR</p>
+                <p class="sft-project-brand-caption">PERSONAL FINANCE</p>
+            </div>
+        </div>
+        <div class="sft-project-version"><span aria-hidden="true"></span> V9 · Phase 10</div>
+        <div class="sft-project-intro">
+            <h3>Personal Finance Tracker</h3>
+            <p>Superior University · BS Software Engineering<br>First Semester · Section B · Academic PBL Project</p>
+        </div>
+    </div>
+
+    <div class="sft-project-body">
+        <section class="sft-project-team" aria-label="Project team">
+            <h3 class="sft-project-heading">Project team</h3>
+            <div class="sft-team-grid">
+                <article class="sft-team-card sft-team-lead">
+                    <span class="sft-team-initials" aria-hidden="true">UK</span>
+                    <div class="sft-team-info">
+                        <h4>Umar</h4>
+                        <p class="sft-team-reg">SU74-BSSEM-F26-073</p>
+                        <p class="sft-team-role">Lead Developer &amp; Database Management</p>
+                        <p class="sft-team-desc">Frontend development, Supabase, authentication and module integration.</p>
+                    </div>
+                </article>
+                <article class="sft-team-card sft-team-planning">
+                    <span class="sft-team-initials" aria-hidden="true">A</span>
+                    <div class="sft-team-info">
+                        <h4>Anjal</h4>
+                        <p class="sft-team-reg">SU74-BSSEM-F26-071</p>
+                        <p class="sft-team-role">Feature Planning</p>
+                        <p class="sft-team-desc">Defined useful features and application requirements.</p>
+                    </div>
+                </article>
+                <article class="sft-team-card sft-team-idea">
+                    <span class="sft-team-initials" aria-hidden="true">D</span>
+                    <div class="sft-team-info">
+                        <h4>Daniyal</h4>
+                        <p class="sft-team-reg">SU74-BSSEM-F26-069</p>
+                        <p class="sft-team-role">Problem Identification &amp; Project Idea</p>
+                        <p class="sft-team-desc">Identified the need to track daily hostel expenses.</p>
+                    </div>
+                </article>
+                <article class="sft-team-card sft-team-testing">
+                    <span class="sft-team-initials" aria-hidden="true">RA</span>
+                    <div class="sft-team-info">
+                        <h4>Rumman Ahmad</h4>
+                        <p class="sft-team-reg">SU74-BSSEM-F26-078</p>
+                        <p class="sft-team-role">Testing &amp; Project Demonstration</p>
+                        <p class="sft-team-desc">Checks application functionality and presents its working.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="sft-project-stack" aria-label="Technologies used">
+            <h3 class="sft-project-heading">Technologies used</h3>
+            <ul class="sft-stack-list">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Chart.js</li>
+                <li>Supabase</li>
+                <li>PostgreSQL</li>
+            </ul>
+        </section>
+    </div>
+</footer>
+</section>
+<footer class="page-footer sft-app-footer" aria-label="Application footer">
+    <div class="sft-app-footer-brand">
+        <span class="sft-app-footer-mark" aria-hidden="true">S<span>.</span></span>
+        <div class="sft-app-footer-copy">
+            <strong>SUPERIOR Finance Tracker <span class="sft-app-footer-version">V9 · Phase 10</span></strong>
+            <p>&copy; 2026&ndash;2027 UMER &mdash; BSSE-073. All rights reserved.</p>
+        </div>
+    </div>
+    <a href="#about" data-page="about" data-title="About Project" class="sft-about-link">
+        About project <span aria-hidden="true">↗</span>
+    </a>
+</footer>
+<nav class="mobile-tabbar"
+     id="mobileTabbar"
+     aria-label="Mobile navigation">
+
+    <a href="#dashboard"
+       class="mobile-tab active"
+       data-page="dashboard"
+       data-title="Dashboard">
+        <span class="mobile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v8H3zM14 3h7v5h-7zM3 15h7v6H3zM14 12h7v9h-7z"/></svg></span>
+        <span>Home</span>
+    </a>
+
+    <a href="#transactions"
+       class="mobile-tab"
+       data-page="transactions"
+       data-title="Transactions">
+        <span class="mobile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4M21 16H3l4 4"/></svg></span>
+        <span>Activity</span>
+    </a>
+
+    <button type="button"
+            class="mobile-tab mobile-add"
+            data-action="add-transactions"
+            aria-label="Add transaction">
+        <span class="mobile-add-icon">+</span>
+        <span>Add</span>
+    </button>
+
+    <a href="#budgets"
+       class="mobile-tab"
+       data-page="budgets"
+       data-title="Budgets">
+        <span class="mobile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6a2 2 0 0 1 2-2h13v4M3 8h18v12H5a2 2 0 0 1-2-2ZM21 12h-6v4h6"/></svg></span>
+        <span>Budget</span>
+    </a>
+
+    <button type="button"
+            class="mobile-tab"
+            id="mobileMore" aria-expanded="false"
+            aria-label="Open more modules"
+            aria-controls="sidebar">
+        <span class="mobile-icon"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span>
+        <span>More</span>
+    </button>
+
+</nav>
+</main>
+</div>
+<div id="finder" class="modal" role="dialog" aria-modal="true" aria-label="Quick search" hidden>
+ <div class="finder-panel">
+ <div class="finder-input"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" id="findText" autocomplete="off" placeholder="Search pages or transactions" aria-label="Search pages or transactions"><button aria-label="Close search" id="findClose">Esc</button></div>
+ <div id="findList"></div>
+ <p id="findCount" role="status"></p>
+ </div>
+</div>
+<div id="transactionModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="transactionHeading" hidden>
+<div class="modal-content">
+<div class="modal-header">
+<h2 id="transactionHeading">Add transaction</h2>
+<button id="closeModal" type="button" class="close-btn" aria-label="Close">×</button>
+</div>
+<form id="transactionForm" class="module-form">
+<div id="typeSwitch"><button type="button" data-kind="expense" aria-pressed="true">Expense</button><button type="button" data-kind="income" aria-pressed="false">Income</button></div>
+<select id="transactionType" hidden name="transactionType">
+<option value="expense">Expense</option>
+<option value="income">Income</option>
+</select>
+<label for="title">Title</label>
+<input id="title" name="title" type="text" placeholder="e.g. Monthly salary or groceries" required maxlength="120">
+<label for="amount">Amount (PKR)</label>
+<input id="amount" inputmode="decimal" name="amount" type="number" min="0.01" max="999999999999.99" step="0.01" required>
+<label for="category">Category</label>
+<input id="category" name="category" type="text" placeholder="e.g. Food, Salary, Education" required maxlength="80">
+<div id="suggestions"></div>
+<div class="payment-pair"><div><label for="paymentMethod">Wallet / payment method</label>
+<select id="paymentMethod" name="paymentMethod">
+<option value="Cash">Cash</option>
+<option value="Bank">Bank</option>
+<option value="JazzCash">JazzCash</option>
+<option value="Easypaisa">Easypaisa</option>
+<option value="Other">Other</option>
+</select>
+</div><div><label for="date">Date</label>
+<input id="date" name="date" type="date" required>
+</div></div><label for="notes">Notes</label>
+<textarea id="notes" name="notes" maxlength="1000" rows="3"></textarea>
+<button class="add-button" type="submit">Save transaction</button>
+</form>
+</div>
+</div>
+<div id="authModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authHeading" hidden>
+<div class="auth-card">
+<button id="closeAuth" type="button" class="auth-close" aria-label="Close">×</button>
+<div class="access-brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+<rect width="40" height="40" rx="13" fill="#5c4ce4"/>
+<path d="M28 9H17a7 7 0 0 0-6.3 10l5 2.6L29 14z" fill="#c8c5ff"/>
+<path d="M12 31h11a7 7 0 0 0 6.3-10l-5-2.6L11 26z" fill="#b4f7e2"/>
+<path d="M10 19 28 9l2 6-18 10z" fill="#fff"/></svg>
+<span>Superior Finance</span></div><h2 id="authHeading">Welcome to SUPERIOR</h2>
+<p class="auth-subtitle">Access your private financial records.</p>
+<div class="auth-tabs">
+<button type="button" id="loginTab" class="auth-tab active" aria-pressed="true">Sign in</button>
+<button type="button" id="signupTab" aria-pressed="false" class="auth-tab">Sign up</button>
+</div>
+<form id="authForm" novalidate>
+<div id="authNameRow" class="auth-signup-field" hidden>
+    <label for="authFullName">Full name</label>
+    <input id="authFullName"
+           type="text"
+           autocomplete="name"
+           placeholder="Enter your full name"
+           minlength="2"
+           maxlength="80">
+</div>
+<label for="authEmail">Email address</label>
+<input id="authEmail" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+<label for="authPassword">Password</label>
+<div class="auth-password-wrap">
+    <input id="authPassword"
+           name="password"
+           type="password"
+           autocomplete="current-password"
+           placeholder="Enter your password"
+           required
+           minlength="6">
+
+    <button id="toggleAuthPassword"
+            class="auth-password-toggle"
+            type="button"
+            aria-label="Show password"
+            aria-pressed="false">Show</button>
+</div>
+
+<div id="authPasswordGuide" hidden>
+    <meter id="authStrengthMeter" min="0" max="4" value="0"></meter>
+
+    <p id="authStrengthText">
+        Use at least 8 characters.
+    </p>
+</div>
+
+<div id="authConfirmRow" class="auth-signup-field" hidden>
+    <label for="authConfirmPassword">Confirm password</label>
+
+    <div class="auth-password-wrap">
+        <input id="authConfirmPassword"
+               type="password"
+               autocomplete="new-password"
+               placeholder="Re-enter your password">
+
+        <button id="toggleConfirmPassword"
+                class="auth-password-toggle"
+                type="button"
+                aria-label="Show confirm password"
+                aria-pressed="false">Show</button>
+    </div>
+</div>
+
+<p id="matchHint" role="status"></p>
+<button class="add-button auth-submit" type="submit">Sign in</button>
+</form>
+<form id="authOtpForm" hidden style="display:none">
+    
+
+    <label for="authOtpEmail">Email address</label>
+    <input id="authOtpEmail" type="email" readonly>
+
+    <label for="authOtpCode">Verification code</label>
+    <input id="authOtpCode"
+           type="text"
+           inputmode="numeric"
+           autocomplete="one-time-code"
+           placeholder="6-digit code"
+           pattern="[0-9]{6}"
+           maxlength="6"
+           required>
+
+    <button id="authVerifyOtp"
+            type="submit"
+            class="add-button">
+        Verify Email
+    </button>
+
+    <button id="authResendOtp"
+            type="button"
+            class="text-button">
+        Resend OTP
+    </button>
+
+    <button id="authBackLogin"
+            type="button"
+            class="text-button">
+        Back to sign in
+    </button>
+</form>
+
+<button type="button" class="text-button" data-action="reset-password">Forgot password?</button>
+<form id="resetRequest" hidden novalidate>
+<label for="resetEmail">Email address</label>
+<input id="resetEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+<button class="add-button" type="submit" id="sendReset">Send reset link</button>
+<button class="text-button" type="button" id="backFromReset">Back to sign in</button>
+</form>
+<p id="authMessage" role="status"></p>
+</div>
+</div>
+<div id="recoveryModal" class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="recoveryTitle" hidden>
+  <div class="auth-card">
+    <button id="closeRecovery" type="button" class="auth-close" aria-label="Close">×</button>
+    <div class="access-brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+<rect width="40" height="40" rx="13" fill="#5c4ce4"/>
+<path d="M28 9H17a7 7 0 0 0-6.3 10l5 2.6L29 14z" fill="#c8c5ff"/>
+<path d="M12 31h11a7 7 0 0 0 6.3-10l-5-2.6L11 26z" fill="#b4f7e2"/>
+<path d="M10 19 28 9l2 6-18 10z" fill="#fff"/></svg>
+<span>Superior Finance</span></div><h2 id="recoveryTitle">Choose a new password</h2>
+    <form id="recoveryForm" class="module-form">
+      <label for="newPassword">New password</label>
+      <div class="auth-password-wrap"><input id="newPassword" type="password" autocomplete="new-password" required minlength="8"><button class="auth-password-toggle" id="togglenewPassword" type="button" aria-controls="newPassword" aria-pressed="false">Show</button></div>
+      <label for="repeatPassword">Confirm password</label>
+      <div class="auth-password-wrap"><input id="repeatPassword" type="password" autocomplete="new-password" required minlength="8"><button class="auth-password-toggle" id="togglerepeatPassword" type="button" aria-controls="repeatPassword" aria-pressed="false">Show</button></div>
+      <p role="status" id="recoveryMessage"></p>
+      <button id="savePassword" class="add-button" type="submit">Update password</button>
+    </form>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js">
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js">
+</script>
+<script src="supabase-config.js">
+</script>
+<script src="script.js?v=9.0-p10">
+</script>
+</body>
+</html>

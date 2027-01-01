@@ -1,0 +1,55 @@
+#v74Forecast{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0;margin-top:18px;background:var(--surface)}
+#v74Forecast .v74-head{align-items:center}
+#v74Forecast .v74-head h3{font-size:21px;letter-spacing:-.04em}
+#v74Forecast .v74-grid{gap:0;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+#v74Forecast .v74-grid>div{border:none;border-radius:0;padding:14px;background:var(--surface-soft)}
+#v74Forecast .v74-grid strong{font-size:clamp(17px,1.5vw,24px);letter-spacing:-.04em}
+#v74Forecast #v74Ending{color:var(--primary-dark)}
+#v74Forecast input{accent-color:var(--primary)}
+#v74Forecast button,#v74Forecast summary,.planControls label{cursor:pointer;min-height:44px}
+.planControls,#planRange,.planControls label,#planKey,.planForm>div,#planList details>div{display:flex;align-items:center;gap:9px}
+.planControls{flex-wrap:wrap;margin:18px 0 8px;gap:4px 16px;font-size:13px;font-weight:600}
+#planRange{margin-right:auto;background:var(--surface-soft);border-radius:14px;padding:4px;gap:2px}
+#planRange button,#planReset{border:0;background:none;color:var(--primary-dark);font-weight:700;font-size:13px;padding:0 13px;border-radius:11px}
+#planRange button[aria-pressed=true]{background:var(--accent);color:white}
+.planSplit{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);gap:24px;align-items:center}
+.planForm{border-radius:16px;background:var(--surface-soft);padding:12px 18px 18px}
+.planForm>div,#planList details>div{justify-content:space-between}
+.planForm h4{font-size:17px;letter-spacing:-.03em}
+.planForm p,#planDay,#planKey,.planFigures{color:var(--muted);font-size:12px;line-height:1.6}
+.planForm label{display:block;font-size:12px;font-weight:650;margin-top:12px}
+.planForm input{display:block;width:100%;min-width:0;height:45px;border-radius:11px;background:var(--surface);color:var(--text);border:1px solid var(--border);margin:5px 0 0;padding:10px;font-size:16px}
+#planError,#planList .expense{color:var(--danger)}
+#planList .income{color:var(--success)}
+.planForm input[aria-invalid=true]{border-color:var(--danger)}
+.planFigures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-weight:600}
+.planFigures strong{display:block;font-size:clamp(18px,1.7vw,25px);color:var(--primary-dark);letter-spacing:-.04em}
+#planKey{margin:16px 0 8px;flex-wrap:wrap;gap:5px 14px;font-size:11px}
+#planKey span:before{content:"";display:inline-block;width:15px;border-top:2px dashed var(--muted);vertical-align:middle;margin-right:4px}
+#planKey span:nth-child(2):before{border-top:3px solid var(--primary)}
+#planKey span:last-child:before{border-color:var(--danger)}
+#planChart{display:block;width:100%;height:144px;background:repeating-linear-gradient(transparent 0 35px,var(--border) 35px 36px)}
+#planCursor{display:block;width:100%;padding:0;margin:0;height:32px;cursor:ew-resize}
+#planDay{text-align:center;margin-bottom:12px}
+#v74Risk{line-height:1.55}
+#planSchedule{margin-top:19px;border-block:1px solid var(--border);font-size:13px}
+#v74Forecast summary{padding:13px 0;font-weight:650;line-height:1.6}
+#planList{max-height:340px;overflow:auto;padding-bottom:12px}
+#planList details>div{padding:12px;background:var(--surface-soft);border-radius:10px;margin-bottom:5px}
+#planList b{max-width:48%;text-align:right}
+#v74Forecast .v74-note{margin-top:0}
+@media(max-width:1090px){.planSplit{grid-template-columns:1fr}.planForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}.planForm>div,.planForm p{grid-column:1/-1}.planForm label{display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:680px){
+ #mainContent #v74Forecast{padding:12px}
+ #planRange{width:100%}
+ #planRange button{flex:1;padding:0 2px;font-size:12px}
+ .planControls{font-size:12px;gap:2px 9px}
+ .planControls label{gap:4px}
+ .planForm{display:block;padding:8px 12px 14px}
+ .planForm label{display:grid;grid-template-columns:1fr minmax(0,45%);align-items:center;gap:6px;margin-top:7px}
+ #v74Forecast .v74-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #v74Forecast .v74-grid>div{padding:10px}
+ #planKey{gap:6px;font-size:10px}
+ #planKey span:before{width:9px}
+ #planChart{height:108px}
+}

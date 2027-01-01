@@ -1,0 +1,107 @@
+/* Touch layout. Keep the same controls, tab order and print templates. */
+@media screen and (max-width:900px){
+ html{scroll-padding-block:16px calc(100px + env(safe-area-inset-bottom))}
+ #mainContent:has(#mobileTabbar){padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+ #sidebar.open ~ #mainContent #menuToggle,body:has(#sidebar.open) #menuToggle{visibility:hidden}
+ #sidebar #drawerClose{background:#ffffff16;border:1px solid #ffffff32;top:calc(17px + env(safe-area-inset-top))}
+ #sidebar .rail-bottom{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ #sidebar .navigation a{min-height:46px;font-size:14px}
+ #mainContent .module-form :is(input,select,textarea),#mainContent .transaction-filters input,#finder input,#guideTools #guideInput{font-size:16px}
+ #mobileTabbar{max-width:590px;margin:auto;left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right));bottom:max(9px,env(safe-area-inset-bottom));padding:6px;border:1px solid var(--border);border-radius:23px;box-shadow:0 8px 32px #15133c24,0 1px 4px #15084709;align-items:center}
+ #mobileTabbar .mobile-tab{font-size:11px;gap:3px;min-height:55px;line-height:1.3;border-radius:17px}
+ #mobileTabbar .mobile-icon{height:25px;background:none}
+ #mobileTabbar .mobile-tab.active{background:var(--primary-soft)}
+ #mobileTabbar .mobile-add-icon{margin:0;width:42px;height:30px;border-radius:12px;font-size:25px;line-height:28px;background:linear-gradient(135deg,#745ef5,#4234c7);box-shadow:0 3px 9px #5144da38}
+ #mobileTabbar .mobile-add{gap:1px}
+ #mobileTabbar .mobile-tab:active,.snapshot button:active{filter:brightness(.92)}
+ @media(max-height:560px){#mainContent:has(input:focus:not([type=checkbox],[type=radio]),textarea:focus) #mobileTabbar{visibility:hidden}}
+ #mainContent .ledger-tools:has(#kindFilter){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;margin-block:10px 14px}
+ #mainContent #kindFilter{display:grid;grid-template-columns:.72fr 1fr 1.18fr;gap:2px;padding:3px;border-radius:15px}
+ #mainContent #kindFilter button{padding:5px 2px;border:0;background:none;white-space:normal}
+ #mainContent .ledger-tools #compactRows{padding:6px 10px;border-radius:13px}
+ #mainContent #kindFilter button[aria-pressed=true],#mainContent #compactRows[aria-pressed=true]{background:var(--accent);color:white}
+ #mainContent #transactionsV63Summary{gap:1px;border-radius:16px;overflow:hidden;border:1px solid var(--border);background:var(--border)}
+ #mainContent #transactionsV63Summary .v63-stat{background:var(--surface-soft);border-radius:0;border:0;padding:12px}
+ #mainContent #transactionsV63Summary .v63-stat strong{font-variant-numeric:tabular-nums}
+ #mainContent #transactionsV63Summary .v63-stat:nth-child(3) strong{color:var(--success)}
+ #mainContent #transactionsV63Summary .v63-stat:nth-child(4) strong{color:var(--danger)}
+ #flowDetails summary,#suggestions button,#typeSwitch button,.guide-band button,#flowSpan{min-height:44px}
+ #transactionModal .modal-content{overscroll-behavior:contain;scroll-padding-block:70px 24px}
+}
+@media screen and (max-width:680px){
+ #mainContent .topbar{padding-bottom:10px;margin-bottom:11px}
+ #mainContent .circle-btn,#menuToggle,#mainContent #quickSearch{width:44px;min-width:44px}
+ #mainContent .period-picker button{min-width:39px;min-height:44px}
+ #mainContent .period-row{margin-bottom:10px}
+ #mainContent .snapshot{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:var(--surface);border-radius:23px;overflow:hidden;box-shadow:0 6px 18px #1914470c,0 0 0 1px var(--border)}
+ #dashboard .snapshot .metric{border:0;border-radius:0;box-shadow:none;animation:none;min-width:0;gap:5px;min-height:0;padding:14px clamp(12px,4vw,22px);background:var(--surface)}
+ #dashboard .snapshot .metric:focus-visible{outline-offset:-4px}
+ #dashboard .snapshot .balance{background:radial-gradient(ellipse at 95% 0%,#7261fc55,transparent 68%),linear-gradient(116deg,#211c55,#4b3fca);padding:10px 20px 9px;gap:0}
+ #dashboard .balance .filigree{opacity:.65}
+ #dashboard .balance strong{font-size:clamp(30px,8.8vw,40px);letter-spacing:-.045em;max-width:100%}
+ #periodRows,#mask{min-height:44px;font-size:12px}
+ #dashboard .snapshot .Expenses{border-left:1px solid var(--border)}
+ #dashboard .snapshot button.metric strong{font-size:clamp(17px,5.2vw,26px);letter-spacing:-.04em;max-width:100%}
+ #dashboard .snapshot button.metric .metric-title{font-weight:600;color:var(--text)}
+ #dashboard .metric-bottom{min-height:21px;gap:2px}
+ #dashboard .metric-bottom .trend{font-size:11px}
+ #dashboard .metric-bottom .trend b{font-size:11px;margin-right:3px}
+ .finance-guide{border-radius:20px;background:linear-gradient(135deg,var(--primary-soft),var(--surface) 75%);padding:15px}
+ .guide-band{gap:11px}
+ #guideReply{line-height:1.5}
+ #guideToggle{border-radius:14px}
+ #flowValues,#flowValues tbody{display:block;white-space:normal}
+ #flowValues thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #flowValues tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 7px;padding-bottom:12px;border-top:1px solid var(--border)}
+ #flowValues tbody :is(th,td){padding:0;border:none;text-align:left;overflow-wrap:anywhere;font-size:12px}
+ #flowValues tbody th{grid-column:1/-1}
+ #flowValues .flow-drill{min-height:44px;text-decoration:none;font-size:13px;width:100%;display:flex;justify-content:space-between;align-items:center}
+ #flowValues .flow-drill::after{content:"→"}
+ #flowValues td::before{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-bottom:4px}
+ #flowValues td:nth-child(2)::before{content:"Income"}
+ #flowValues td:nth-child(3)::before{content:"Spent"}
+ #flowValues td:nth-child(4)::before{content:"Net"}
+ #transactionModal .modal-content{max-height:96dvh;padding:0 16px max(16px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;overflow:auto}
+ #transactionModal .modal-header{background:var(--surface);position:sticky;top:0;z-index:3;padding:12px 0;margin-bottom:4px}
+ #transactionForm #notes{min-height:48px;height:54px}
+ #transactionForm .add-button{min-height:49px}
+ #mainContent .page .transaction-filters input[type=search]{min-width:0}
+}
+@media screen and (max-width:365px){
+ #mainContent .circle-btn,#mainContent #quickSearch{min-width:39px;width:39px}
+ #mainContent .ledger-tools:has(#kindFilter){grid-template-columns:minmax(0,1fr)}
+ #mainContent .ledger-tools #compactRows{width:100%}
+ #mainContent .period-picker button{min-width:32px}
+ #flowValues tbody tr{grid-template-columns:1fr}
+ #flowValues tbody td{display:flex;justify-content:space-between;gap:10px;text-align:right}
+ #dashboard .metric-bottom .trend b{display:table}
+}
+@media screen and (max-width:900px) and (max-height:500px){
+ #mobileTabbar{padding:3px;bottom:max(3px,env(safe-area-inset-bottom))}
+ #mobileTabbar .mobile-tab{min-height:44px;flex-direction:row;gap:4px}
+ #mobileTabbar :is(.mobile-icon,.mobile-add-icon){width:24px;height:24px}
+ #sidebar .logo{height:58px}
+ #sidebar #drawerClose{top:calc(7px + env(safe-area-inset-top))}
+}
+#transactionForm .payment-pair,#transactionForm .payment-pair>div{display:contents}
+@media screen and (min-width:375px) and (max-width:680px){
+ #transactionForm .payment-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:10px}
+ #transactionForm .payment-pair>div{display:grid;grid-template-rows:auto 1fr;gap:6px;min-width:0}
+ #transactionForm .payment-pair :is(input,select){min-width:0;width:100%;padding-inline:7px}
+}
+@media screen and (min-width:681px) and (max-width:900px){
+ #mobileTabbar{display:grid;position:fixed;grid-template-columns:repeat(5,minmax(0,1fr));z-index:60;background:var(--surface)}
+ #mobileTabbar .mobile-tab{display:flex;align-items:center;justify-content:center;flex-direction:column;text-decoration:none;font-weight:650;background:transparent;border:0;color:var(--muted)}
+ #mobileTabbar .mobile-tab.active{color:var(--primary-dark);background:var(--primary-soft)}
+ #mobileTabbar .mobile-add-icon{display:grid;place-items:center;color:white}
+ #mobileTabbar .mobile-icon{display:grid;place-items:center}
+ #mainContent .topbar-actions .add-button,body:has(#sidebar.open) #mobileTabbar{display:none}
+}
+@media screen and (max-width:900px) and (max-height:500px){
+ #mobileTabbar .mobile-tab{flex-direction:row}
+ #transactionModal .modal-header{position:static}
+}
+@media screen and (max-width:680px) and (max-height:750px) and (min-height:520px){
+ #transactionForm [type=submit]{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--surface)}
+ #transactionModal .modal-content{scroll-padding-bottom:72px}
+}

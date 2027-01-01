@@ -1,0 +1,12 @@
+﻿.env*
+supabase-config.js
+node_modules/
+backup/
+backups/
+deployment/
+*.zip
+*.log
+*.pem
+*.key
+*.db*
+*.sqlite*

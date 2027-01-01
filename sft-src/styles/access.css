@@ -1,0 +1,68 @@
+@media screen{
+ #authModal,#recoveryModal{background:#07191db0;backdrop-filter:blur(8px);grid-template-columns:minmax(0,1fr)}
+ #authModal .auth-card,#recoveryModal .auth-card{width:min(100%,450px);padding:0 28px 24px;border-radius:24px;border:1px solid var(--border);background:var(--surface);box-shadow:0 30px 80px #041a2038;scroll-padding-block:76px 30px;min-width:0}
+ .auth-card:before{display:none}
+ .access-brand{position:sticky;top:0;z-index:2;background:var(--surface);display:flex;align-items:center;gap:9px;font-size:15px;font-weight:750;letter-spacing:-.035em;padding:20px 0 16px}
+ .access-brand svg{width:32px;height:32px}
+ .access-brand rect{fill:var(--tone)}
+ .access-brand path:first-of-type{fill:var(--light)}
+ .access-brand path:nth-of-type(2){fill:var(--wash)}
+ .auth-card .auth-close{position:sticky;float:right;top:14px;right:0;margin:14px -5px 0 0;z-index:4;width:44px;height:44px;border:0;border-radius:50%;color:var(--muted);background:var(--surface-soft);font-size:23px}
+ #authHeading,#recoveryTitle{font-size:26px;letter-spacing:-.045em;line-height:1.25;margin:5px 0 6px}
+ #authModal .auth-subtitle{font-size:13px;line-height:1.55;margin:0 0 19px;color:var(--muted)}
+ #authModal .auth-tabs{margin:0 0 15px;border:1px solid var(--border);padding:4px}
+ #authModal .auth-tab{min-height:44px;font-size:14px;font-weight:650}
+ #authModal .auth-tab.active{color:var(--primary-dark);background:var(--surface);box-shadow:0 1px 5px #07191d19}
+ #authModal form:not([hidden]),#recoveryModal #recoveryForm{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;background:none;border:0;padding:0;margin:0}
+ #authModal form>*,#recoveryForm>*{min-width:0;grid-column:1/-1}
+ .auth-card form label{font-size:13px;font-weight:650;color:var(--text);margin:6px 0 0}
+ #authModal form input,#recoveryModal form input{width:100%;min-width:0;min-height:49px;margin:0;padding:10px 13px;font-size:16px;border-radius:12px;border:1px solid var(--border);color:var(--text);background:var(--surface)}
+ #authModal form input:focus,#recoveryModal form input:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+ #authModal .auth-password-toggle,#recoveryModal .auth-password-toggle{min-height:44px;color:var(--primary-dark)}
+ #authModal .auth-password-toggle:hover,#recoveryModal .auth-password-toggle:hover{background:var(--primary-soft)}
+ #authModal .add-button,#recoveryModal .add-button{width:100%;margin-top:10px;min-height:49px;font-size:15px;border-radius:13px;background:var(--accent);color:white;box-shadow:none}
+ #authModal .text-button{display:block;font-size:13px;width:100%;min-height:44px;margin:0;color:var(--primary-dark);font-weight:650}
+ #authModal button:disabled{opacity:.65;cursor:wait}
+ #authModal #authPasswordGuide{margin:0;display:grid;gap:4px}
+ #authModal #authStrengthMeter{width:100%;height:10px;accent-color:var(--primary)}
+ #authModal #authStrengthText,#matchHint,.access-error{font-size:12px;line-height:1.4;margin:0;color:var(--muted)}
+ #matchHint:empty{display:none}
+ #matchHint[data-match=true]{color:var(--success)}
+ #matchHint[data-match=false],#authModal .access-error{color:var(--danger)}
+ #authModal form input[aria-invalid=true]{border-color:var(--danger)}
+ #authModal #authOtpCode{font-size:21px;letter-spacing:.32em;font-weight:700;text-align:center}
+ #authModal #authOtpCode::placeholder{letter-spacing:0;font-size:14px}
+ #authModal #authOtpEmail{background:var(--surface-soft)}
+ #authModal #authMessage:not(:empty){font-size:13px;line-height:1.5;margin-top:8px}
+ #guestHome #createAccount{background:var(--surface);color:var(--primary-dark);border:1px solid var(--border);min-height:44px;border-radius:12px;font-size:14px;padding:0 15px;font-weight:700;cursor:pointer}
+ #guestHome .intro-actions{flex-wrap:wrap}
+ #authModal button:active:not(:disabled){filter:brightness(.93)}
+ #authModal[aria-busy=true] .add-button:before{content:"";width:14px;height:14px;border:2px solid #ffffff55;border-top-color:white;border-radius:50%;display:inline-block;margin-right:6px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ #authModal[aria-busy=true] .add-button:before{animation:accessSpin .8s linear infinite}
+ @keyframes accessSpin{to{transform:rotate(360deg)}}
+ .auth-tab,.auth-card input{transition:background-color .15s,box-shadow .15s}
+}
+@media screen and (max-width:600px){
+ #authModal,#recoveryModal{padding:0;align-items:end}
+ #authModal .auth-card,#recoveryModal .auth-card{width:100%;padding:0 18px max(18px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0;max-height:calc(min(98dvh,var(--available-height,98dvh)) - env(safe-area-inset-top))}
+ .access-brand{padding:15px 0}
+ .auth-card .auth-close{margin-top:9px;top:9px}
+ #authHeading,#recoveryTitle{font-size:23px}
+ #authModal .auth-subtitle{margin-bottom:14px}
+ #guestHome .intro-actions:has(#createAccount:not([hidden])){display:grid;grid-template-columns:1fr 1fr}
+ #guestHome .intro-actions:has(#createAccount:not([hidden])) #activityAction{grid-column:1/-1;justify-content:center}
+}
+@media screen and (max-height:480px){
+ .auth-card .access-brand{position:relative;padding:10px 0}
+ .auth-card .auth-close{top:5px;margin-top:5px}
+}
+@media screen{
+ #authModal form input:focus-visible,#recoveryModal form input:focus-visible{outline:2px solid var(--primary)!important;outline-offset:0;box-shadow:0 0 0 4px var(--primary-soft)}
+ #authModal form input[aria-invalid=true]:focus{outline-color:var(--danger)!important;box-shadow:0 0 0 4px var(--danger-soft)}
+ .auth-card .capsHint{color:var(--muted);font-size:12px}
+}
+@media screen and (max-width:900px){
+ #authModal,#recoveryModal{top:var(--access-top,0px);bottom:auto;height:min(100dvh,var(--available-height,100dvh))}
+}
