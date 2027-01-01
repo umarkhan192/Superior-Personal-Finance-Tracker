@@ -9462,6 +9462,30 @@ const wallets=(()=>{
                 history.push({names:[name],title:r.title,day:r.date,amount:r.amount,type:r.type,detail:name});
             }
             history.sort((a,b)=>b.day.localeCompare(a.day));
+// Phase 11D: monthly wallet cash flow, excluding internal transfers.
+            let analytics=$("walletMonthlyAnalytics");
+            if(!analytics){
+                analytics=nodeOf("section","home-panel");
+                analytics.id="walletMonthlyAnalytics";
+                $("walletCards").after(analytics);
+            }
+            analytics.replaceChildren(nodeOf("h3","","Wallet cash flow · "+day.slice(0,7)),nodeOf("p","","Month to date · Internal transfers excluded"));
+            const totals=new Map(walletNames.map(name=>[name,{income:0n,expense:0n}]));
+            for(const row of history){
+                if(row.type!=="income"&&row.type!=="expense" || !row.day.startsWith(day.slice(0,7)))continue;
+                const match=String(row.amount).match(/^(\d+)(?:\.(\d{1,2}))?$/);
+                const entry=totals.get(row.names[0]);
+                if(!match||!entry)continue;
+                entry[row.type]+=BigInt(match[1])*100n+BigInt((match[2]||"").padEnd(2,"0"));
+            }
+            const formatMinor=n=>{const sign=n<0n?"−":"";const abs=n<0n?-n:n;return sign+"PKR "+(abs/100n).toLocaleString("en-PK")+"."+String(abs%100n).padStart(2,"0")};
+            for(const [name,t] of totals){
+                const line=nodeOf("div","wallet-card");
+                line.style.cssText="display:grid;gap:6px;margin:8px 0;min-width:0";
+                line.append(nodeOf("strong","",name),nodeOf("span","","Income: "+formatMinor(t.income)),nodeOf("span","","Expenses: "+formatMinor(t.expense)),nodeOf("span","","Net: "+formatMinor(t.income-t.expense)));
+                analytics.append(line);
+            }
+
             text("walletTotal",money(book.total));
             text("walletDate","All entries through "+shortDate(day)+" · PKT");
             limit=6;cards();activity();controls();preview();
