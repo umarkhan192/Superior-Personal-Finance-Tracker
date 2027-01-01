@@ -1915,14 +1915,27 @@ on("compactRows","click",()=>{
     const dense=$("transactionsList").classList.toggle("dense");
     $("compactRows").setAttribute("aria-pressed",String(dense));
 });
+// Phase 11C: optional ledger range filters (local, read-only).
+const ledgerRange = document.createElement("details");
+ledgerRange.className = "home-panel";
+ledgerRange.innerHTML = '<summary>Advanced filters</summary><div class="transaction-filters"><label>From<input id="ledgerFrom" type="date"></label><label>To<input id="ledgerTo" type="date"></label><label>Minimum PKR<input id="ledgerMin" type="number" min="0" step="0.01"></label><label>Maximum PKR<input id="ledgerMax" type="number" min="0" step="0.01"></label><button type="button" id="ledgerReset">Reset ranges</button></div><p id="ledgerRangeStatus" role="status"></p>';
+$("transactionsList").before(ledgerRange);
+const ledgerRangeIds = ["ledgerFrom","ledgerTo","ledgerMin","ledgerMax"];
+ledgerRangeIds.forEach(id => on(id,"input",()=>renderFiltered("transactions")));
+on("ledgerReset","click",()=>{ledgerRangeIds.forEach(id=>$(id).value="");renderFiltered("transactions");});
 function renderFiltered(prefix, type = null) {
     if(prefix==="transactions" && ledgerKind)type=ledgerKind;
     const search = value(prefix + "Search").toLowerCase();
     const month = value(prefix + "Month");
     const category = value(prefix + "Category");
 
+    const range = prefix==="transactions" ? ledgerRangeIds.map(id=>$(id).value) : ["","","",""];
+    const [from,to,min,max]=range;
+    const invalidRange=Boolean((from&&to&&from>to)||(min!==""&&Number(min)<0)||(max!==""&&Number(max)<0)||(min!==""&&max!==""&&Number(min)>Number(max)));
     if (prefix==="transactions")displayWeekFilter();
     const records = transactions.filter(item => {
+        if(invalidRange)return false;
+        if(from&&item.date<from || to&&item.date>to || min!==""&&Number(item.amount)<Number(min) || max!==""&&Number(item.amount)>Number(max))return false;
         if(prefix==="transactions" && weekFilter){
             const day=Number(item.date.slice(8,10));
             if(day<weekFilter.start || day>weekFilter.end)return false;
@@ -1939,6 +1952,7 @@ function renderFiltered(prefix, type = null) {
         );
     });
 
+    if(prefix==="transactions")$("ledgerRangeStatus").textContent=invalidRange?"Check the date or amount range.":records.length+" matching transactions";
     renderList(prefix + "List", records);
 }
 
